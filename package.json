@@ -1,0 +1,10 @@
+{
+  "name": "local-cast-archive",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i static/input.css -o static/styles.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

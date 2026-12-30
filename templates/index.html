@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="light" name="color-scheme"/>
+  <title>
+   映藏 · 演员作品资料检索
+  </title>
+  <link href="/static/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="/static/styles.css?v=8.32.0" rel="stylesheet"/>
+  <script defer="" src="/static/library-navigation.js?v=8.58.62">
+  </script>
+  <script defer src="/static/task-guard.js?v=8.53.0"></script><link rel="stylesheet" href="/static/task-guard.css?v=8.50.0">
+  <script defer="" src="/static/view-mode.js?v=8.59.17">
+  </script>
+  <link href="/static/time-capsule.css?v=8.59.17" rel="stylesheet"/>
+  <script defer src="/static/time-capsule.js?v=8.59.22"></script>
+  <script defer="" src="/static/app.js?v=8.59.20&amp;ui=library-2">
+  </script>
+  <link href="/static/workflow.css?v=8.32.0&amp;ui=sidebar-1" rel="stylesheet"/>
+  <script defer="" src="/static/workflow.js?v=8.59.20&amp;ui=library-2">
+  </script>
+  <link href="/static/video.css?v=8.32.0" rel="stylesheet"/>
+  <script defer="" src="/static/metadata.js?v=8.32.0&amp;ui=library-2">
+  </script>
+  <script defer="" src="/static/video.js?v=8.58.58.2&amp;ui=library-2">
+  </script>
+  <link href="/static/ui.css?v=8.59.11&amp;ui=library-2" rel="stylesheet"/>
+  <link href="/static/studio.css?v=8.58.53" rel="stylesheet"/>
+  <link href="/static/actor-browser.css?v=8.58.12" rel="stylesheet"/>
+  <script defer="" src="/static/actor-browser.js?v=8.32.0">
+  </script>
+  <link href="/static/theme.css?v=8.32.0" rel="stylesheet"/>
+  <link href="/static/dialog-theme.css?v=8.58.36" rel="stylesheet"/>
+  <link href="/static/work-delete.css?v=8.58.36" rel="stylesheet"/>
+  <script defer="" src="/static/work-delete.js?v=8.58.36">
+  </script>
+  <link href="/static/polish.css?v=8.58.62" rel="stylesheet"/>
+ <script defer src="/static/ui-feedback.js?v=8.59.11"></script><link rel="stylesheet" href="/static/motion.css?v=8.59.17"><script src="/static/page-flow.js?v=8.58.62"></script><script src="/static/page-motion.js?v=8.59.23"></script><script defer src="/static/presentation.js?v=8.59.22"></script></head>
+ <body class="library-page">
+  <svg aria-hidden="true" class="hidden" xmlns="http://www.w3.org/2000/svg">
+   <symbol id="i-search" viewbox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5">
+    </circle>
+    <path d="m16 16 4.5 4.5">
+    </path>
+   </symbol>
+   <symbol id="i-refresh" viewbox="0 0 24 24">
+    <path d="M20 7v5h-5M4 17v-5h5">
+    </path>
+    <path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3a7 7 0 0 0 11.6-1">
+    </path>
+   </symbol>
+   <symbol id="i-bolt" viewbox="0 0 24 24">
+    <path d="m13 2-9 12h7l-1 8 10-13h-7z">
+    </path>
+   </symbol>
+   <symbol id="i-bell" viewbox="0 0 24 24">
+    <path d="M5 9a7 7 0 0 1 14 0c0 8 2 8 2 8H3s2 0 2-8M9 21h6">
+    </path>
+   </symbol>
+   <symbol id="i-settings" viewbox="0 0 24 24">
+    <path d="m10 3-1 3-3 1-3 3 2 2-2 2 3 3 3 1 1 3h4l1-3 3-1 3-3-2-2 2-2-3-3-3-1-1-3z">
+    </path>
+    <circle cx="12" cy="12" r="3">
+    </circle>
+   </symbol>
+   <symbol id="i-filter" viewbox="0 0 24 24">
+    <path d="M4 5h16l-6 7v6l-4 2v-8z">
+    </path>
+   </symbol>
+   <symbol id="i-plus" viewbox="0 0 24 24">
+    <path d="M12 5v14M5 12h14">
+    </path>
+   </symbol>
+   <symbol id="i-close" viewbox="0 0 24 24">
+    <path d="m6 6 12 12M6 18 18 6">
+    </path>
+   </symbol>
+   <symbol id="i-arrow" viewbox="0 0 24 24">
+    <path d="M5 12h14m-5-5 5 5-5 5">
+    </path>
+   </symbol>
+   <symbol id="i-grid" viewbox="0 0 24 24">
+    <rect height="7" rx="1" width="7" x="3" y="3">
+    </rect>
+    <rect height="7" rx="1" width="7" x="14" y="3">
+    </rect>
+    <rect height="7" rx="1" width="7" x="3" y="14">
+    </rect>
+    <rect height="7" rx="1" width="7" x="14" y="14">
+    </rect>
+   </symbol>
+   <symbol id="i-film" viewbox="0 0 24 24">
+    <rect height="18" rx="3" width="18" x="3" y="3">
+    </rect>
+    <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4">
+    </path>
+   </symbol>
+   <symbol id="i-menu" viewbox="0 0 24 24">
+    <path d="M4 6h16M4 12h16M4 18h16">
+    </path>
+   </symbol>
+  </svg>
+  <div class="fixed inset-0 z-30 bg-ink/50 lg:hidden" hidden="" id="sidebar-backdrop">
+  </div>
+  <aside class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-ink px-5 py-7 transition-transform lg:translate-x-0" id="sidebar">
+   <div class="sidebar-brand">
+    <div class="sidebar-brand-icon">
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <use href="#i-film">
+      </use>
+     </svg>
+    </div>
+    <div>
+     <p class="sidebar-brand-name">
+      映藏
+     </p>
+     <p class="sidebar-brand-caption">
+      CAST ARCHIVE
+     </p>
+    </div>
+    <button aria-label="收起演员列表" class="ml-auto text-white/60 lg:hidden" id="sidebar-close">
+     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8">
+      <use href="#i-close">
+      </use>
+     </svg>
+    </button>
+   </div>
+   <details class="workspace-switcher" data-ui-popover="">
+    <summary class="sidebar-library">
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <use href="#i-grid">
+      </use>
+     </svg>
+     <span>
+      作品管理 ▾
+     </span>
+     <span id="sidebar-total">
+      0
+     </span>
+    </summary>
+    <nav class="workspace-links">
+     <a href="#time-capsule" id="time-capsule-nav">那年今日</a>
+     <a href="/center/home">
+      首页
+     </a>
+     <a href="/center/works">
+      作品管理
+     </a>
+     <a href="/center/actors">
+      演员中心
+     </a>
+     <a href="/center/favorites">
+      我的收藏
+     </a>
+     <a href="/center/settings">
+      系统设置
+     </a>
+    </nav>
+   </details>
+   <section aria-labelledby="sidebar-actors-heading" class="sidebar-actors">
+    <div class="sidebar-section-heading">
+     <h2 id="sidebar-actors-heading">
+      演员列表
+     </h2>
+     <span id="actor-count">
+      0
+     </span>
+    </div>
+    <label class="sidebar-search">
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <use href="#i-search">
+      </use>
+     </svg>
+     <input aria-label="筛选本地演员" id="actor-filter" placeholder="筛选本地演员…"/>
+    </label>
+    <div class="sidebar-groups">
+     <label class="sr-only" for="actor-group-filter">
+      演员分组
+     </label>
+     <select id="actor-group-filter">
+      <option value="all">
+       全部演员
+      </option>
+     </select>
+     <button aria-label="管理分组与回收站" id="groups-button" title="管理分组与回收站">
+      分组管理
+     </button>
+    </div>
+    <div class="sidebar-actor-scroll">
+     <nav aria-label="本地演员列表" class="space-y-1" id="actor-list">
+     </nav>
+     <p id="actor-empty">
+      还没有演员。搜索一个名字，开始建立作品库。
+     </p>
+    </div>
+    <p class="sidebar-list-hint">
+     右键演员或点击 ⋯ 管理
+    </p>
+   </section>
+   <section aria-label="演员操作" class="sidebar-tools">
+    <p class="sidebar-current" id="sidebar-actions-title">
+     请先选择演员
+    </p>
+    <button class="sidebar-primary" data-refresh="" id="refresh-quick">
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <use href="#i-bolt">
+      </use>
+     </svg>
+     <span>
+      刷新最新作品
+     </span>
+    </button>
+    <details id="sidebar-more-tools">
+     <summary>
+      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+       <use href="#i-settings">
+       </use>
+      </svg>
+      <span>
+       更多演员工具
+      </span>
+      <span aria-hidden="true" class="sidebar-chevron">
+       ⌄
+      </span>
+     </summary>
+     <div class="sidebar-tool-content">
+      <p class="sidebar-tool-hint">
+       执行前可多选或全选演员
+      </p>
+      <div class="sidebar-tool-group">
+       <h3>
+        同步与补全
+       </h3>
+       <button class="sidebar-tool-button" data-refresh="" id="refresh-deep" title="完整扫描所选演员的全部作品">
+        <span>
+         全量深度同步
+        </span>
+        <span aria-hidden="true">
+         ↻
+        </span>
+       </button>
+       <button class="sidebar-tool-button" data-refresh="" id="repair-details" title="仅补齐已有作品的缺失详情，不扫描作品列表">
+        <span>
+         补齐缺失详情
+        </span>
+       </button>
+       <button class="sidebar-tool-button" data-refresh="" id="cache-images">
+        缓存作品封面
+       </button>
+       <button class="sidebar-tool-button" data-refresh="" id="translate-titles">
+        补全中日文资料
+       </button>
+      </div>
+      <div class="sidebar-tool-group">
+       <h3>
+        演员档案
+       </h3>
+       <button class="sidebar-tool-button" id="manage-actor" title="修改演员名字与所属分组">
+        名字与分组
+       </button>
+       <button class="sidebar-tool-button" id="profile-button" title="绑定原站演员主页">
+        绑定演员主页
+       </button>
+      </div>
+      <div class="sidebar-tool-group">
+       <h3>
+        全库检查
+       </h3>
+       <button class="sidebar-tool-button" data-refresh="" id="refresh-all">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+         <use href="#i-bell">
+         </use>
+        </svg>
+        <span>
+         检查所有演员新作
+        </span>
+       </button>
+      </div>
+     </div>
+    </details>
+   </section>
+   <footer class="sidebar-footer">
+    <button id="settings-button">
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <use href="#i-settings">
+      </use>
+     </svg>
+     <span>
+      设置与资料源
+     </span>
+    </button>
+    <div class="sidebar-connection">
+     <span class="h-1.5 w-1.5 rounded-full bg-accent" id="connection-dot">
+     </span>
+     <span id="connection-label">
+      本地服务 · SQLite
+     </span>
+    </div>
+   </footer>
+  </aside>
+  <div class="app-shell">
+   <header class="app-header">
+    <button aria-label="展开演员列表" class="icon-btn lg:hidden" id="sidebar-open">
+     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8">
+      <use href="#i-menu">
+      </use>
+     </svg>
+    </button>
+    <form class="global-search" id="actor-search">
+     <svg class="hidden h-5 w-5 shrink-0 text-muted sm:block" fill="none" stroke="currentColor" stroke-width="1.6">
+      <use href="#i-search">
+      </use>
+     </svg>
+     <label class="sr-only" for="actor-name">
+      搜索或添加演员名称
+     </label>
+     <input aria-autocomplete="list" aria-controls="actor-suggestions" aria-expanded="false" autocomplete="off" class="global-search-input" id="actor-name" maxlength="100" placeholder="搜索演员 / 查看基础档案" required="" role="combobox"/>
+     <button class="search-submit" type="submit">
+      搜索
+     </button>
+     <div class="absolute inset-x-0 top-full z-50 mt-3 overflow-hidden rounded-xl border border-line bg-white p-2 shadow-xl" hidden="" id="actor-suggestions">
+      <p class="px-3 py-2 text-[11px] text-muted" id="suggestion-status">
+      </p>
+      <div aria-label="候选演员" class="max-h-72 overflow-auto" id="suggestion-items" role="listbox">
+      </div>
+      <div class="mt-2 flex flex-wrap gap-2 border-t border-line px-2 pt-2">
+       <button class="btn-secondary !px-3 !py-2 !text-xs" id="suggest-online" type="button">
+        在线搜索更多候选
+       </button>
+       <button class="btn-secondary !px-3 !py-2 !text-xs" id="suggest-original" type="button">
+        按输入名称建立档案
+       </button>
+      </div>
+     </div>
+    </form>
+    <div class="header-actions">
+     <details class="ui-popover" data-ui-popover="" id="add-menu">
+      <summary class="btn-primary">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+        <use href="#i-plus">
+        </use>
+       </svg>
+       <span>
+        添加
+       </span>
+      </summary>
+      <div class="popover-panel">
+       <button class="popover-item" id="lookup-button">
+        按番号查找演员
+       </button>
+       <button class="popover-item" id="video-library-button">
+        添加本地视频
+       </button>
+      </div>
+     </details>
+     <details class="ui-popover" data-ui-popover="">
+      <summary aria-label="更多应用选项" class="ui-icon-button" title="设置与帮助">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+        <use href="#i-settings">
+        </use>
+       </svg>
+      </summary>
+      <div class="popover-panel">
+       <button class="popover-item" data-open-settings="">
+        设置
+       </button>
+      </div>
+     </details>
+    </div>
+   </header>
+   <nav aria-label="资料库视图" class="app-navigation">
+    <div class="library-tabs">
+     <button aria-pressed="true" class="library-tab" id="catalog-source-tab">
+      作品资料库
+     </button>
+     <button aria-pressed="false" class="library-tab" id="local-source-tab">
+      本地视频
+     </button>
+    </div>
+    <details class="ui-popover connection-popover" data-ui-popover="" id="connection-menu">
+     <summary>
+      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+       <use href="#i-refresh">
+       </use>
+      </svg>
+      <span>
+       采集连接
+      </span>
+      <span aria-hidden="true">
+       ⌄
+      </span>
+     </summary>
+     <div class="popover-panel">
+      <h3>
+       采集连接
+      </h3>
+      <p>
+       仅在更新作品时使用
+      </p>
+      <form class="connection-settings" id="connection-form">
+       <span class="studio-note">
+        AVGood · 自动降级
+       </span>
+       <label class="sr-only" for="quick-source">
+        资料源
+       </label>
+       <select aria-hidden="true" class="field" hidden="" id="quick-source">
+        <option value="javdb">
+         旧版接口兼容
+        </option>
+       </select>
+       <label class="sr-only" for="quick-proxy">
+        代理端口或地址
+       </label>
+       <input class="field" id="quick-proxy" placeholder="代理端口 / 自动"/>
+       <button class="btn-secondary !px-3 !py-2 !text-xs" type="submit">
+        应用
+       </button>
+      </form>
+     </div>
+    </details>
+   </nav>
+   <main class="page-main">
+    <div id="reading-time-capsule" hidden></div>
+    <div id="catalog-view">
+     <section class="workflow-panel" id="app-status" role="status">
+      <span id="app-status-message">
+       正在连接本地资料库…
+      </span>
+      <button class="btn-secondary" hidden="" id="app-retry">
+       重新加载
+      </button>
+     </section>
+     <noscript>
+      <p class="workflow-panel">
+       请启用 JavaScript 后重新加载。作品仍保存在本地数据库中。
+      </p>
+     </noscript>
+     <p class="workflow-panel" hidden="" id="flow-status" role="status">
+     </p>
+     <section aria-live="polite" class="mb-7 overflow-hidden rounded-xl border border-forest/20 bg-white" hidden="" id="job-panel">
+      <div class="flex items-start justify-between gap-3 px-5 py-4">
+       <div class="min-w-0">
+        <div class="flex items-center gap-2">
+         <svg class="h-4 w-4 shrink-0 text-forest" fill="none" id="job-spinner" stroke="currentColor" stroke-width="1.8">
+          <use href="#i-refresh">
+          </use>
+         </svg>
+         <p class="text-sm font-semibold" id="job-message">
+         </p>
+        </div>
+        <p class="mt-2 text-xs text-muted" id="job-detail">
+        </p>
+       </div>
+       <button class="text-xs text-muted hover:text-ink" id="cancel-job">
+        取消任务
+       </button>
+      </div>
+      <details class="px-5 pb-4 text-xs text-amber-800" hidden="" id="job-errors">
+       <summary class="cursor-pointer">
+        查看未完成项目
+       </summary>
+       <ul class="mt-2 max-h-36 space-y-1 overflow-auto break-words" id="job-error-list">
+       </ul>
+      </details>
+      <div class="progress-track h-0.5" id="job-progress">
+      </div>
+     </section>
+     <section id="collection">
+      <header class="collection-heading">
+       <div class="collection-identity">
+        <div class="collection-avatar" id="actor-avatar">
+         映
+        </div>
+        <div class="collection-heading-text">
+         <h1 class="collection-title" id="collection-title">
+          你的作品收藏，从这里开始
+         </h1>
+         <p class="collection-meta" id="collection-meta">
+          演员基础资料与作品目录按需获取
+         </p>
+        </div>
+       </div>
+       <div aria-label="本地作品库统计" class="library-stats">
+        <span>
+         <strong id="stat-works">
+          0
+         </strong>
+         作品
+        </span>
+        <span>
+         <strong id="stat-actors">
+          0
+         </strong>
+         演员
+        </span>
+        <span>
+         <strong id="stat-terms">
+          0
+         </strong>
+         分类
+        </span>
+       </div>
+      </header>
+      <div class="library-toolbar">
+       <label class="work-search">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+         <use href="#i-search">
+         </use>
+        </svg>
+        <input aria-label="检索当前演员作品" class="field" id="work-query" placeholder="搜索当前演员的标题或番号"/>
+       </label>
+       <button aria-controls="advanced-filters" aria-expanded="false" class="ui-quiet" id="filter-toggle">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+         <use href="#i-filter">
+         </use>
+        </svg>
+        <span>
+         筛选
+        </span>
+        <span hidden="" id="filter-toggle-count">
+        </span>
+       </button>
+       <label class="sort-control">
+        <span class="sr-only">
+         作品排序
+        </span>
+        <select class="ui-select" id="sort">
+         <option value="release">
+          发行日期 · 最新
+         </option>
+         <option value="prefix">
+          按番号前缀归组
+         </option>
+         <option value="code">
+          作品编号 A–Z
+         </option>
+         <option value="latest">
+          最新入库
+         </option>
+        </select>
+       </label>
+       <button aria-pressed="false" class="ui-quiet" id="toggle-images">
+        隐藏图片 · 切换列表
+       </button>
+       <details class="ui-popover" data-ui-popover="">
+        <summary aria-label="更多作品操作" class="ui-quiet">
+         ⋯
+        </summary>
+        <div class="popover-panel">
+         <button class="popover-item" id="batch-toggle">
+          批量管理作品
+         </button>
+        </div>
+       </details>
+      </div>
+      <div class="library-result-line">
+       <p class="text-xs text-muted" id="result-count">
+        0 部作品
+       </p>
+       <div aria-label="已应用筛选" class="active-filter-list" id="active-filter-list">
+       </div>
+      </div>
+      <section aria-label="作品筛选选项" hidden="" id="advanced-filters">
+       <div class="filter-content" hidden="" id="filter-panel">
+        <div class="filter-top">
+         <strong>
+          精细筛选
+         </strong>
+         <span class="text-[10px] text-muted" id="selected-count">
+          尚未选择
+         </span>
+         <button class="text-xs text-forest" id="clear-filters">
+          清空筛选
+         </button>
+         <button aria-label="收起筛选" class="ui-icon-button" id="filter-close">
+          ×
+         </button>
+        </div>
+        <p class="filter-explainer">
+         点击标签：
+         <span class="include-text">
+          包含
+         </span>
+         →
+         <span class="exclude-text">
+          排除
+         </span>
+         → 取消。包含条件同时满足，排除条件优先。
+        </p>
+        <details class="library-filter-group">
+         <summary>发行年份</summary>
+         <form id="work-year-filter" class="library-year-fields">
+          <label>起始年份 <input class="field" type="number" name="year_min" min="1900" max="2100" placeholder="不限"></label>
+          <label>结束年份 <input class="field" type="number" name="year_max" min="1900" max="2100" placeholder="不限"></label>
+          <button type="submit" class="btn-secondary">应用年份</button>
+         </form>
+        </details>
+        <details class="library-filter-group">
+         <summary>视频关联</summary>
+         <label class="filter-video-status">
+         视频关联
+         <select class="field" id="video-status-filter">
+          <option value="all">
+           全部作品
+          </option>
+          <option value="linked">
+           已关联视频
+          </option>
+          <option value="unlinked">
+           未关联视频
+          </option>
+         </select>
+         </label>
+        </details>
+        <details class="number-filter library-filter-group" id="number-panel">
+         <summary>番号</summary>
+         <div class="workflow-row">
+          <span id="number-status">
+           全部作品
+          </span>
+          <label>
+           完整番号
+           <select class="field" id="exact-code">
+            <option value="">
+             全部番号
+            </option>
+           </select>
+          </label>
+          <button class="btn-secondary" id="number-reset">
+           显示全部番号
+          </button>
+         </div>
+         <p class="workflow-note">
+          选择前缀或完整番号，可与分类组合筛选。
+         </p>
+         <div class="flex flex-wrap gap-2" id="prefix-filters">
+         </div>
+        </details>
+        <label hidden="">
+         <select class="rounded border border-line bg-paper px-2 py-1" id="genre-mode">
+          <option value="and">
+           同时满足 AND
+          </option>
+          <option value="or">
+           任一满足 OR
+          </option>
+         </select>
+        </label>
+        <details class="library-filter-group">
+         <summary>中文类别</summary>
+         <div class="flex flex-wrap gap-2" id="category-filters">
+         </div>
+        </details>
+        <details class="library-filter-group" hidden="" id="series-row">
+         <summary>所属系列</summary>
+         <div class="flex flex-wrap gap-2" id="series-filters">
+         </div>
+        </details>
+        <details class="library-filter-group" hidden="" id="studio-row">
+         <summary>制作商</summary>
+         <div class="flex flex-wrap gap-2" id="studio-filters">
+         </div>
+        </details>
+       </div>
+      </section>
+      <div class="batch-toolbar" hidden="" id="batch-toolbar">
+       <span class="video-note" id="metadata-selection-count">
+        已选 0 部
+       </span>
+       <button class="btn-secondary" id="select-current-works">
+        选择本页
+       </button>
+       <button class="btn-secondary" id="clear-work-selection">
+        清空选择
+       </button>
+       <button class="btn-primary" id="metadata-batch">
+        补全所选资料
+       </button>
+       <button class="ui-quiet" id="batch-exit">
+        退出批量管理
+       </button>
+      </div>
+      <div aria-live="polite" class="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" id="works-grid">
+      </div>
+      <div class="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#d7ddd0] px-6 py-10 text-center" id="empty-state">
+       <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e8eedf] text-forest">
+        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.2">
+         <use href="#i-film">
+         </use>
+        </svg>
+       </div>
+       <h3 class="text-base font-semibold" id="empty-title">
+        建立你的第一份演员档案
+       </h3>
+       <p class="mt-2 max-w-sm text-xs leading-6 text-muted" id="empty-description">
+        先查询演员基础档案，再按需获取在线作品；导入前由你确认。
+       </p>
+      </div>
+      <nav aria-label="作品分页" class="mt-7 flex items-center justify-center gap-4" hidden="" id="pagination">
+       <button class="btn-secondary !py-2" id="prev-page">
+        上一页
+       </button>
+       <span class="text-xs text-muted" id="page-label">
+       </span>
+       <button class="btn-secondary !py-2" id="next-page">
+        下一页
+       </button>
+      </nav>
+     </section>
+    </div>
+    <section hidden="" id="local-video-view">
+     <div class="video-top">
+      <h1 class="video-title">
+       本地视频
+      </h1>
+      <form class="video-actions" id="local-video-search">
+       <input class="field" id="local-video-query" placeholder="搜索文件名或番号"/>
+       <button class="btn-secondary">
+        搜索
+       </button>
+      </form>
+     </div>
+     <p class="video-status" id="local-list-status">
+     </p>
+     <div class="local-video-grid" id="local-video-grid">
+     </div>
+     <nav class="video-pagination">
+      <button class="btn-secondary" id="local-video-prev">
+       上一页
+      </button>
+      <span id="local-video-page">
+      </span>
+      <button class="btn-secondary" id="local-video-next">
+       下一页
+      </button>
+     </nav>
+    </section>
+    <footer class="mt-10 flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-[10px] text-muted">
+     <span>
+      映藏 / 私人作品索引
+     </span>
+     <span>
+      本地存储 · 原站分类 · 增量同步
+     </span>
+    </footer>
+   </main>
+  </div>
+  <dialog class="workflow-dialog" id="site-confirm-dialog">
+   <div class="workflow-row">
+    <h2>
+     第 1 步 · 确认目标网站
+    </h2>
+    <button aria-label="取消网站确认" class="icon-btn" data-flow-close="site-confirm-dialog">
+     ×
+    </button>
+   </div>
+   <p>
+    请逐项核对下面的地址是否为你要访问的 AV 作品资料网站。未确认不会访问该资料源。
+   </p>
+   <div id="site-confirm-list">
+   </div>
+   <p class="workflow-note">
+    已知域名依据本地资料源记录识别；自定义地址需要你自行核实，应用不会将普通网站自动认定为 AV 网站。确认仅用于本轮操作，设置变化后失效。
+   </p>
+   <p id="site-confirm-error" role="alert">
+   </p>
+   <button class="btn-primary" disabled="" id="site-confirm-submit">
+    确认网站，进入下一步
+   </button>
+  </dialog>
+  <dialog class="workflow-dialog workflow-wide" id="identity-dialog">
+   <div class="workflow-row">
+    <h2>
+     第 2 步 · 核对女优与单体作品
+    </h2>
+    <button aria-label="取消身份确认" class="icon-btn" data-flow-close="identity-dialog">
+     ×
+    </button>
+   </div>
+   <p id="identity-summary">
+   </p>
+   <div id="identity-candidates">
+   </div>
+   <p class="workflow-note" id="identity-selected">
+   </p>
+   <p id="identity-errors" role="alert">
+   </p>
+   <label class="workflow-check">
+    <input id="identity-checked" type="checkbox"/>
+    我已查看每个所选主页的示例，确认它们均为目标女优
+   </label>
+   <button class="btn-primary" disabled="" id="identity-submit">
+    确认该女优，继续收集
+   </button>
+  </dialog>
+  <dialog class="workflow-dialog" id="actor-choice-dialog">
+   <div class="workflow-row">
+    <h2 id="actor-choice-title">
+     选择操作对象
+    </h2>
+    <button aria-label="取消对象选择" class="icon-btn" data-flow-close="actor-choice-dialog">
+     ×
+    </button>
+   </div>
+   <div class="workflow-row">
+    <button class="btn-secondary" id="actor-choice-all">
+     全选
+    </button>
+    <button class="btn-secondary" id="actor-choice-none">
+     清空
+    </button>
+    <span id="actor-choice-count">
+     已选 0 位
+    </span>
+   </div>
+   <div id="actor-choice-list">
+   </div>
+   <p class="workflow-note" id="actor-choice-summary">
+   </p>
+   <button class="btn-primary" disabled="" id="actor-choice-submit">
+    确认所选对象
+   </button>
+  </dialog>
+  <dialog class="workflow-dialog workflow-wide" id="batch-dialog">
+   <div class="workflow-row">
+    <h2 id="batch-title">
+    </h2>
+    <button aria-label="取消批量操作" class="icon-btn" data-flow-close="batch-dialog">
+     ×
+    </button>
+   </div>
+   <p id="batch-summary">
+   </p>
+   <div id="batch-rows">
+   </div>
+   <label class="workflow-check" hidden="" id="batch-delete-check">
+    <input id="batch-delete-confirm" type="checkbox"/>
+    确认将以上全部所选女优移至回收站
+   </label>
+   <p id="batch-error" role="alert">
+   </p>
+   <button class="btn-primary" id="batch-submit">
+    确认保存
+   </button>
+  </dialog>
+  <dialog class="workflow-dialog workflow-wide" id="image-view-dialog">
+   <button aria-label="关闭大图" class="icon-btn" data-flow-close="image-view-dialog">
+    ×
+   </button>
+   <img alt="作品高清封面" id="image-view"/>
+  </dialog>
+  <dialog class="max-h-[90vh] w-[min(94vw,600px)] p-0" id="settings-dialog">
+   <form id="settings-form">
+    <div class="flex items-center justify-between border-b border-line px-6 py-5">
+     <div>
+      <h2 class="text-lg font-semibold">
+       设置
+      </h2>
+      <p class="mt-1 text-xs text-muted">
+       保存后应用于下一次刷新
+      </p>
+     </div>
+     <button aria-label="关闭设置" class="icon-btn" id="settings-close" type="button">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7">
+       <use href="#i-close">
+       </use>
+      </svg>
+     </button>
+    </div>
+    <section class="settings-shortcut">
+     <button class="btn-secondary" data-metadata-settings="" type="button">
+      桌面窗口、数据目录与作品资料源设置
+     </button>
+     <p class="video-note">
+      窗口、数据目录与公开资料源在此管理。
+     </p>
+    </section>
+    <div class="space-y-4 px-6 py-5">
+     <div>
+      <label class="form-label" for="setting-sources">
+       资料源
+      </label>
+      <select aria-hidden="true" class="field" hidden="" id="setting-sources" name="sources">
+       <option value="javdb">
+        旧版接口兼容
+       </option>
+      </select>
+     </div>
+     <details class="settings-addresses" hidden="">
+      <summary>
+       资料站地址（通常无需修改）
+      </summary>
+      <div class="grid gap-4 sm:grid-cols-2">
+       <div>
+        <label class="form-label" for="setting-javbus">
+         JavBus 地址
+        </label>
+        <input class="field" id="setting-javbus" name="javbus_base_url" required="" type="url"/>
+       </div>
+       <div>
+        <label class="form-label" for="setting-javdb">
+         JavDB 地址
+        </label>
+        <input class="field" id="setting-javdb" name="javdb_base_url" required="" type="url"/>
+       </div>
+      </div>
+     </details>
+     <div>
+      <label class="form-label" for="setting-proxy">
+       本地代理端口或地址
+      </label>
+      <input class="field" id="setting-proxy" name="proxy" placeholder="例如 7890 或 socks5h://127.0.0.1:7890"/>
+      <p class="mt-2 text-[10px] leading-5 text-muted">
+       留空时使用 HTTP_PROXY / HTTPS_PROXY 等环境变量；没有环境代理时直连。
+      </p>
+      <p class="mt-1 text-xs text-forest" id="proxy-source">
+      </p>
+     </div>
+     <div class="rounded-xl border border-line p-4">
+      <h3 class="text-sm font-semibold">
+       中文检索与双语标题
+      </h3>
+      <label class="mt-3 flex items-center gap-2 text-xs">
+       <input id="setting-name-lookup" name="online_name_lookup" type="checkbox"/>
+       启用在线中文别名 / 日文姓名匹配
+      </label>
+      <label class="form-label mt-4" for="setting-translation">
+       自动翻译服务
+      </label>
+      <select class="field" id="setting-translation" name="translation_provider">
+       <option value="ollama">
+        Hy-MT2 / Ollama 本地中日文翻译
+       </option>
+       <option value="bing">
+        Bing 在线翻译
+       </option>
+       <option value="libretranslate">
+        LibreTranslate（可使用本机服务）
+       </option>
+       <option value="off">
+        关闭在线翻译，保留已有译文
+       </option>
+      </select>
+      <p class="mt-2 text-[10px] leading-5 text-muted">
+       在线翻译会发送待翻译的作品标题与标签，结果缓存在本地；原文始终保留。
+      </p>
+      <div class="mt-3 space-y-3" hidden="" id="libre-settings">
+       <label class="form-label">
+        翻译服务地址（Ollama 填本地根地址；LibreTranslate 填接口地址）
+        <input class="field mt-2" name="translation_url" placeholder="http://127.0.0.1:5000/translate" type="url"/>
+       </label>
+       <label class="form-label">
+        API Key（可留空）
+        <input autocomplete="off" class="field mt-2" name="translation_api_key" type="password"/>
+       </label>
+       <label class="form-label">
+        本地模型名称
+        <input class="field mt-2" name="translation_model" type="text" value="hy-mt2:1.8b"/>
+       </label>
+       <label class="form-label">
+        本地模型超时（秒）
+        <input class="field mt-2" name="translation_timeout" type="number" value="90"/>
+       </label>
+      </div>
+     </div>
+     <details>
+      <summary class="cursor-pointer text-xs font-semibold text-forest">
+       高级爬取设置
+      </summary>
+      <p class="workflow-note">
+       详情请求（含重试）固定采用 0.8～1.5 秒随机延时，多线程共用限速；下方随机间隔用于列表请求。
+      </p>
+      <div class="mt-4 space-y-4">
+       <div class="grid grid-cols-2 gap-4">
+        <div>
+         <label class="form-label" for="setting-timeout">
+          请求超时 / 秒
+         </label>
+         <input class="field" id="setting-timeout" max="120" min="3" name="request_timeout" required="" type="number"/>
+        </div>
+        <div>
+         <label class="form-label" for="setting-retries">
+          失败重试次数
+         </label>
+         <input class="field" id="setting-retries" max="5" min="0" name="request_retries" required="" type="number"/>
+        </div>
+        <div>
+         <label class="form-label" for="setting-delay-min">
+          随机间隔最小 / 秒
+         </label>
+         <input class="field" id="setting-delay-min" max="10" min="0" name="delay_min" required="" step="0.05" type="number"/>
+        </div>
+        <div>
+         <label class="form-label" for="setting-delay-max">
+          随机间隔最大 / 秒
+         </label>
+         <input class="field" id="setting-delay-max" max="10" min="0" name="delay_max" required="" step="0.05" type="number"/>
+        </div>
+        <div>
+         <label class="form-label" for="setting-workers">
+          详情并发数
+         </label>
+         <input class="field" id="setting-workers" max="8" min="1" name="detail_workers" required="" type="number"/>
+        </div>
+        <div>
+         <label class="form-label" for="setting-pages">
+          最大翻页数
+         </label>
+         <input class="field" id="setting-pages" max="100000" min="1" name="max_pages" required="" type="number"/>
+        </div>
+       </div>
+       <div class="rounded-xl border border-line p-4">
+        <label class="form-label" for="speed-profile">
+         抓取与翻译速度
+        </label>
+        <select class="field" id="speed-profile">
+         <option value="fast">
+          快速
+         </option>
+         <option value="balanced">
+          平衡
+         </option>
+         <option value="careful">
+          稳妥
+         </option>
+         <option value="custom">
+          自定义
+         </option>
+        </select>
+        <p class="mt-2 text-[10px] leading-5 text-muted">
+         批量翻译会校验每部标题的对应关系；站点返回限流时自动退避。
+        </p>
+        <div class="mt-4 grid grid-cols-2 gap-4">
+         <label class="form-label">
+          翻译并发
+          <input class="field mt-2" max="12" min="1" name="translation_workers" required="" type="number"/>
+         </label>
+         <label class="form-label">
+          翻译请求间隔 / 秒
+          <input class="field mt-2" max="5" min="0.05" name="translation_interval" required="" step="0.01" type="number"/>
+         </label>
+         <label class="form-label">
+          每批标题数
+          <input class="field mt-2" max="8" min="1" name="translation_batch_size" required="" type="number"/>
+         </label>
+         <label class="form-label">
+          图片下载并发
+          <input class="field mt-2" max="16" min="1" name="image_workers" required="" type="number"/>
+         </label>
+        </div>
+        <label class="mt-3 flex items-center gap-2 text-xs">
+         <input id="setting-download-images" name="download_images" type="checkbox"/>
+         自动下载封面到本地，高清图按需缓存
+        </label>
+       </div>
+      </div>
+     </details>
+     <p class="text-xs text-red-700" hidden="" id="settings-error" role="alert">
+     </p>
+    </div>
+    <div class="flex justify-end border-t border-line px-6 py-4">
+     <button class="btn-primary" id="settings-save" type="submit">
+      保存设置
+     </button>
+    </div>
+   </form>
+  </dialog>
+  <dialog class="w-[min(94vw,520px)] p-6" id="profile-dialog">
+   <div class="flex items-center justify-between">
+    <h2 class="text-lg font-semibold">
+     绑定演员主页
+    </h2>
+    <button aria-label="关闭主页绑定" class="icon-btn" id="profile-close">
+     ×
+    </button>
+   </div>
+   <p class="mt-2 text-xs leading-6 text-muted">
+    搜索存在同名或别名时，可直接绑定原站演员主页。已有绑定会在同步时优先使用。
+   </p>
+   <ul class="my-4 space-y-2 break-all text-xs text-muted" id="profile-list">
+   </ul>
+   <form class="space-y-4" id="profile-form">
+    <label class="form-label">
+     资料源
+     <select aria-hidden="true" class="field mt-2" hidden="" id="profile-source">
+      <option value="javdb">
+       旧版接口兼容
+      </option>
+     </select>
+    </label>
+    <label class="form-label">
+     演员主页地址
+     <input class="field mt-2" id="profile-url" placeholder="https://javdb.com/actors/…" required="" type="url"/>
+    </label>
+    <button class="btn-primary w-full" type="submit">
+     保存主页绑定
+    </button>
+   </form>
+  </dialog>
+  <dialog class="max-h-[90vh] w-[min(94vw,640px)] overflow-auto p-6" id="titles-dialog">
+   <div class="mb-4 flex items-center justify-between">
+    <h2 class="text-lg font-semibold">
+     校对双语标题 ·
+     <span id="titles-code">
+     </span>
+    </h2>
+    <button aria-label="关闭标题校对" class="icon-btn" id="titles-close">
+     ×
+    </button>
+   </div>
+   <form class="space-y-4" id="titles-form">
+    <label class="form-label">
+     原站标题
+     <textarea class="field mt-2" id="titles-original" readonly="" rows="3"></textarea>
+    </label>
+    <label class="form-label">
+     中文标题
+     <textarea class="field mt-2" id="titles-zh" maxlength="4000" required="" rows="3"></textarea>
+    </label>
+    <label class="form-label">
+     日文标题
+     <textarea class="field mt-2" id="titles-ja" maxlength="4000" required="" rows="3"></textarea>
+    </label>
+    <p class="text-[11px] text-muted">
+     手动保存后，自动同步会保留你的校对结果。
+    </p>
+    <button class="btn-primary w-full" type="submit">
+     保存双语标题
+    </button>
+   </form>
+  </dialog>
+  <dialog class="max-h-[90vh] w-[min(94vw,540px)] overflow-auto p-6" id="actor-manage-dialog">
+   <div class="mb-3 flex items-center justify-between">
+    <h2 class="text-lg font-semibold">
+     管理女优
+    </h2>
+    <button aria-label="关闭女优管理" class="icon-btn" id="actor-manage-close">
+     ×
+    </button>
+   </div>
+   <p class="mb-5 text-xs text-muted" id="actor-source-name">
+   </p>
+   <form class="space-y-4" id="actor-manage-form">
+    <label class="form-label">
+     自定义显示名字
+     <input class="field mt-2" id="actor-custom-name" maxlength="100" placeholder="留空使用原姓名"/>
+    </label>
+    <div>
+     <p class="form-label">
+      所属分组（可多选）
+     </p>
+     <div class="flex flex-wrap gap-3 rounded-xl border border-line p-3" id="actor-group-options">
+     </div>
+    </div>
+    <div class="flex gap-2">
+     <input class="field min-w-0" id="actor-new-group" maxlength="100" placeholder="新分组名称"/>
+     <button class="btn-secondary shrink-0" id="actor-create-group" type="button">
+      新建分组
+     </button>
+    </div>
+    <button class="btn-primary w-full" type="submit">
+     保存名字与分组
+    </button>
+   </form>
+   <div class="mt-6 border-t border-line pt-4">
+    <p class="mb-3 text-[11px] text-muted">
+     删除后移至回收站，已收录作品和本地图片保留，可恢复。
+    </p>
+    <button class="btn-secondary w-full !text-red-700" id="delete-actor">
+     将该女优移至回收站
+    </button>
+   </div>
+  </dialog>
+  <dialog class="max-h-[90vh] w-[min(94vw,620px)] overflow-auto p-6" id="groups-dialog">
+   <div class="mb-5 flex items-center justify-between">
+    <h2 class="text-lg font-semibold">
+     分组与回收站
+    </h2>
+    <button aria-label="关闭分组管理" class="icon-btn" id="groups-close">
+     ×
+    </button>
+   </div>
+   <form class="mb-4 flex gap-2" id="group-create-form">
+    <input class="field min-w-0" id="group-create-name" maxlength="100" placeholder="新建自定义分组" required=""/>
+    <button class="btn-primary shrink-0" type="submit">
+     新建
+    </button>
+   </form>
+   <div class="space-y-2" id="group-manage-list">
+   </div>
+   <h3 class="mb-3 mt-7 border-t border-line pt-5 text-sm font-semibold">
+    女优回收站
+   </h3>
+   <div class="space-y-2 text-xs text-muted" id="actor-trash-list">
+   </div>
+  </dialog>
+  <dialog class="max-h-[92vh] w-[min(94vw,760px)] overflow-auto p-6" id="code-dialog">
+   <div class="mb-3 flex items-center justify-between">
+    <div>
+     <h2 class="text-lg font-semibold">
+      按作品号定位女优
+     </h2>
+     <p class="mt-2 text-xs text-muted">
+      查询原站作品详情，选择女优后直接绑定主页并同步。
+     </p>
+    </div>
+    <button aria-label="关闭作品号查询" class="icon-btn" id="code-close">
+     ×
+    </button>
+   </div>
+   <form class="mt-5 flex flex-wrap gap-2" id="code-form">
+    <input aria-label="作品编号" class="field min-w-0 flex-1" id="code-input" maxlength="100" placeholder="完整作品编号，例如 ABC-123" required=""/>
+    <select aria-hidden="true" aria-label="作品号资料源" class="field !w-auto" hidden="" id="code-source">
+     <option value="javdb">
+      旧版接口兼容
+     </option>
+    </select>
+    <button class="btn-primary" id="code-search" type="submit">
+     查询女优
+    </button>
+   </form>
+   <label class="mt-3 flex items-center gap-2 text-[11px] text-muted">
+    <input id="code-force" type="checkbox"/>
+    重新查询原站，忽略已缓存结果
+   </label>
+   <p class="mt-4 text-xs leading-6 text-muted" id="code-status" role="status">
+   </p>
+   <div hidden="" id="code-result">
+    <div class="my-4 rounded-xl border border-line bg-paper p-4" id="code-movie">
+    </div>
+    <div class="mb-3 flex items-center justify-between">
+     <h3 class="text-sm font-semibold">
+      选择要收录的女优
+     </h3>
+     <div class="flex gap-3 text-xs text-forest">
+      <button id="code-select-all" type="button">
+       全选
+      </button>
+      <button id="code-select-none" type="button">
+       清空
+      </button>
+     </div>
+    </div>
+    <div class="grid max-h-80 grid-cols-1 gap-2 overflow-auto sm:grid-cols-2" id="code-actors">
+    </div>
+    <div class="mt-4 text-xs leading-6 text-amber-800" id="code-warnings">
+    </div>
+    <label class="mt-5 flex items-center gap-2 text-xs">
+     <input checked="" id="code-sync" type="checkbox"/>
+     确认身份后立即收集所选女优的全部作品
+    </label>
+    <button class="btn-primary mt-4 w-full" id="code-import" type="button">
+     核对单体示例并收录所选女优
+    </button>
+   </div>
+  </dialog>
+  <dialog class="w-[min(92vw,440px)] p-7" id="result-dialog">
+   <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7">
+     <use href="#i-bell">
+     </use>
+    </svg>
+   </div>
+   <h2 class="text-xl font-semibold" id="result-title">
+    同步完成
+   </h2>
+   <p class="mt-3 text-sm leading-7 text-muted" id="result-summary">
+   </p>
+   <p class="mt-2 text-xs text-muted" id="result-note">
+   </p>
+   <button class="btn-primary mt-6 w-full" id="result-close">
+    返回作品库
+   </button>
+  </dialog>
+  <div aria-label="女优操作" class="actor-context-menu" hidden="" id="actor-context-menu" role="menu">
+  </div>
+  <div class="fixed bottom-6 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-xl bg-ink px-5 py-3 text-sm text-white shadow-xl" hidden="" id="toast" role="status">
+  </div>
+  <dialog class="workflow-dialog" id="local-video-dialog">
+   <div class="workflow-row">
+    <h2>
+     添加本地视频
+    </h2>
+    <button class="icon-btn" data-dialog-close="local-video-dialog">
+     ×
+    </button>
+   </div>
+   <form id="local-video-form">
+    <label class="video-label">
+     视频完整路径
+     <input class="field" id="local-video-path" placeholder="选择文件，或粘贴已存在的本地视频路径" required=""/>
+    </label>
+    <button class="btn-secondary" id="local-video-pick" type="button">
+     选择视频文件
+    </button>
+    <label class="video-label">
+     作品番号（可选，留空自动识别）
+     <input class="field" id="local-video-code" maxlength="100"/>
+    </label>
+    <button class="btn-primary" type="submit">
+     保存并关联
+    </button>
+    <p class="video-note" id="local-video-status">
+    </p>
+   </form>
+  </dialog>
+ </body>
+</html>

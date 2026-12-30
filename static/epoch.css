@@ -1,0 +1,34 @@
+.epoch-page{margin:0;color:#dfedea;background:#080f18;font:15px/1.5 system-ui,sans-serif}
+.epoch-top{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(10px,3vw,36px);padding:14px clamp(16px,5vw,80px);position:absolute;z-index:1;inset:0 0 auto}
+.epoch-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;font-weight:650}
+.epoch-brand img{width:29px;height:29px}
+.epoch-scene{box-sizing:border-box;min-height:100svh;position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;padding:clamp(100px,14vh,144px) clamp(22px,9vw,144px) clamp(42px,10vh,100px)}
+.epoch-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse at 75% 9%,#35465065,transparent 53%),
+ radial-gradient(ellipse at 67% 64%,#456d6a67,transparent 52%),
+ linear-gradient(120deg,#050b13 12%,#101a29 61%,#151c28)}
+.epoch-atmosphere::before{content:'';position:absolute;inset:0;opacity:.53;background:
+ radial-gradient(circle,#b2e0d2 0 1px,transparent 1.6px) 13px 11px/127px 149px,
+ radial-gradient(circle,#c7cce2 0 .65px,transparent 1.25px) 51px 31px/89px 107px;
+ mask-image:linear-gradient(125deg,transparent 12%,#000 54%,transparent 96%)}
+.epoch-atmosphere::after{content:'';position:absolute;width:110%;height:65%;left:30%;top:63%;border-radius:50%;border-top:1px solid #9acec365;box-shadow:0 -8px 45px #9acec31c;background:radial-gradient(ellipse at 50% -9%,#244947 1%,#0b1722 49%,#070e17 76%);transform:rotate(-13deg)}
+.epoch-content{width:min(1070px,100%)}
+.epoch-content h1{font-size:clamp(63px,13vw,152px);font-weight:440;line-height:1.1;letter-spacing:.13em;margin:0 0 clamp(32px,8vh,80px);color:#eff6ee}
+.epoch-destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,5vw,60px)}
+.epoch-destination{display:block;min-width:0;border-top:1px solid #8cbdb183;padding:16px 0;color:#e4eeeb;text-decoration:none}
+.epoch-destination h2{margin:5px 0 3px;font-size:clamp(24px,4vw,42px);font-weight:540}
+.epoch-destination p{margin:0;color:#bccfcb}
+.epoch-emblem{color:#abe0ce;font-size:20px}
+.epoch-city{border-color:#a5b8c040;color:#c6d0d8}
+.epoch-city .epoch-emblem{color:#9db0c0}
+.epoch-enter{display:inline-flex;gap:12px;margin-top:17px;padding:8px 13px;border:1px solid #96d0bd75;border-radius:6px;background:#183932;color:#ddf5e9}
+.epoch-sky:hover .epoch-enter{background:#28574c}
+.epoch-page a:focus-visible{outline:2px solid #b5e7d4;outline-offset:5px}
+@media(max-width:700px){.epoch-destinations{grid-template-columns:minmax(0,1fr)}.epoch-content h1{margin-bottom:24px}}
+@media(prefers-reduced-motion:no-preference){
+ .epoch-content{animation:epoch-arrive 540ms cubic-bezier(.2,.65,.28,1) both}
+ .epoch-enter{transition:background-color 160ms ease}
+ @keyframes epoch-arrive{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+}
+
+.epoch-destination{display:flex;flex-direction:column;align-items:start}.epoch-destination p{margin-bottom:auto}.epoch-street{border-color:#ddbc89a8}.epoch-street .epoch-emblem{color:#e3ca9f}

@@ -1,0 +1,101 @@
+.studio-page .actor-deck-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.studio-page .actor-deck-list>.studio-actor-card{
+ position:relative;display:grid;grid-template-columns:minmax(0,20fr) minmax(0,75fr);align-items:center;
+ column-gap:5%;min-width:0;padding:clamp(14px,2.4vw,25px) clamp(16px,3vw,32px);
+ background:linear-gradient(112deg,#202d31 4%,#1b262a 52%,#182327 100%);
+ border-radius:16px;overflow:visible;transition:border-color 240ms ease,box-shadow 240ms ease;
+}
+.studio-page .actor-deck-list>.studio-actor-card:hover{scale:none;border-color:#5e7e73;box-shadow:0 9px 25px #080d1040;z-index:4}
+.studio-page .actor-deck-list>.studio-actor-card:focus-within{z-index:4}
+.studio-page .actor-deck-list>.studio-actor-card::after{content:none}
+.actor-deck-info{min-width:0}
+.actor-deck-info .studio-actor-main{min-width:0}
+.actor-deck-info .studio-actor-main>div{min-width:0;overflow-wrap:anywhere}
+.actor-deck-info .studio-actor-main .studio-avatar{flex-shrink:0}
+.studio-page .actor-deck-list .actor-card-aliases{margin:8px 0!important;min-height:0}
+.studio-page .actor-deck-list .studio-actor-actions{margin:0;justify-content:flex-start;flex-wrap:wrap}
+.actor-deck-preview{min-width:0}
+.actor-deck-empty,.actor-deck-pile{margin:0;color:var(--ink-soft);text-align:right}
+.actor-deck-pile{
+ --cover-width:min(270px,100% / 3.5);--overlap:.5;
+ position:relative;display:flex;justify-content:flex-end;align-items:center;min-width:0;padding:9px 5px;
+}
+.actor-deck-slot{
+ --tilt:-3deg;--rise:2px;
+ position:relative;flex:0 0 var(--cover-width);min-width:0;aspect-ratio:3/2;
+}
+.actor-deck-slot + .actor-deck-slot{margin-inline-start:calc(-1 * var(--overlap) * var(--cover-width))}
+.actor-deck-slot:nth-child(4n){--tilt:2.5deg;--rise:-2px}
+.actor-deck-slot:nth-child(4n+2){--tilt:-1.25deg;--rise:-2px}
+.actor-deck-slot:nth-child(4n+3){--tilt:1deg;--rise:1px}
+.actor-deck-art,.actor-deck-link{position:absolute;inset:0;display:block;border-radius:9px}
+.actor-deck-link,.actor-deck-art{pointer-events:none}
+/* Artwork can rise above its neighbor while each exposed strip keeps its own hit area. */
+.actor-deck-link::before{
+ content:'';position:absolute;inset:-6px 0 0;pointer-events:auto;
+}
+.actor-deck-slot:not(:last-child) .actor-deck-link::before{inset-inline-end:calc(var(--overlap) * 100%)}
+.studio-page .actor-deck-slot .actor-deck-art{
+ width:100%;height:100%;border:1px solid #849e9585;overflow:hidden;
+ background:linear-gradient(142deg,#354b50,#1c292d);box-shadow:-5px 7px 13px #080d11ab;
+ transform:translate3d(0,var(--rise),0) rotate(var(--tilt));
+}
+.studio-page .actor-deck-art img{display:block;width:100%;height:100%;object-fit:contain}
+.studio-page .actor-deck-art [hidden]{display:none}
+.actor-deck-fallback{display:block;padding:12px;font-size:13px;text-align:left;overflow-wrap:anywhere}
+.actor-deck-slot:has(.actor-deck-link:focus-visible){z-index:2}
+.studio-page .actor-deck-link:focus-visible .actor-deck-art{outline:2px solid var(--highlight);outline-offset:3px}
+.actor-deck-controls,.actor-deck-summary{display:flex;justify-content:flex-end;align-items:center;gap:8px 12px}
+.actor-deck-controls{font-size:12px;color:var(--ink-soft)}
+.actor-deck-more[hidden],.actor-deck-status:empty{display:none}
+.actor-deck-summary{color:var(--ink-soft);font-size:13px;flex-wrap:wrap}
+.actor-deck-icon{
+ width:22px;height:14px;border:1px solid #90adaa;border-radius:3px;
+ background:#334546;box-shadow:-3px 2px #28373a,-5px 4px #141c20;transform:rotate(-5deg);
+}
+.studio-page .actor-decks-hidden>.studio-actor-card{
+ min-height:112px;padding-block:8px;
+ transition:min-height 650ms cubic-bezier(.24,.76,.26,1),border-color 240ms ease,box-shadow 240ms ease;
+}
+.studio-page .actor-decks-hidden>.studio-actor-card.is-deck-open{min-height:260px}
+.studio-page .actor-decks-hidden .studio-actor-main .studio-avatar{width:44px!important;height:50px!important}
+.studio-page .actor-decks-hidden :is(.actor-card-aliases,.actor-card-kicker){display:none}
+.studio-page .actor-decks-hidden .studio-actor-actions{padding-top:4px;gap:3px 7px;border:0}
+.studio-page .actor-decks-hidden .studio-actor-actions :is(button,a){min-height:0;padding:2px 4px;font-size:11px}
+.actor-decks-hidden .actor-deck-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 650ms cubic-bezier(.24,.76,.26,1)}
+.actor-decks-hidden .is-deck-open .actor-deck-panel{grid-template-rows:1fr}
+.studio-page .actor-decks-hidden>.is-deck-restoring,.actor-decks-hidden .is-deck-restoring .actor-deck-panel{transition:none}
+.actor-decks-hidden .actor-deck-inner{min-height:0;overflow:hidden}
+.actor-decks-hidden .actor-deck-pile{
+ --cover-width:clamp(110px,18vw,225px);
+ justify-content:flex-start;min-height:calc(var(--cover-width) * 2 / 3 + 31px);
+ padding:14px 10px 17px;overflow-x:auto;overflow-y:hidden;
+ scrollbar-width:thin;scrollbar-color:#527269 #182427;overscroll-behavior-inline:contain;
+}
+@media(hover:hover) and (pointer:fine){
+ .actor-deck-slot:has(.actor-deck-link:hover){z-index:3}
+ .studio-page .actor-deck-link:hover .actor-deck-art{border-color:#b4d2c3;box-shadow:0 12px 23px #080d11cd}
+}
+@media(prefers-reduced-motion:no-preference){
+ .studio-page .actor-deck-slot .actor-deck-art{transition:transform 265ms cubic-bezier(.2,.73,.27,1),box-shadow 265ms ease,border-color 220ms ease}
+ .studio-page .actor-deck-link:focus-visible .actor-deck-art{transform:translate3d(0,-7px,0) scale(1.06)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .studio-page .actor-deck-link:hover .actor-deck-art{
+  transform:translate3d(0,var(--rise),0) rotate(var(--tilt)) var(--ui-card-transform,rotate(0deg));
+ }
+ .studio-page .actor-deck-link:hover .actor-deck-art:has(img:not([hidden],[src$="/placeholder.svg"])){
+  transform:translate3d(0,-7px,0) scale(1.06) var(--ui-card-transform,rotate(0deg));
+ }
+}
+@media(max-width:650px){
+ .studio-page .actor-deck-list>.studio-actor-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:12px}
+ .studio-page .actor-deck-info .studio-actor-main{gap:8px}
+ .studio-page .actor-deck-info .studio-actor-main .studio-avatar{width:45px!important;height:58px!important}
+ .actor-deck-pile{padding-inline:3px}
+ .actor-decks-hidden .actor-deck-summary{gap:6px;font-size:12px}
+ .actor-deck-art,.actor-deck-link{border-radius:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .studio-page .actor-decks-hidden>.studio-actor-card,.actor-decks-hidden .actor-deck-panel{transition:none}
+}

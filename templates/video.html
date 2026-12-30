@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   作品详情 · 映藏
+  </title>
+<link href="/static/favicon.svg" rel="icon"/>
+<link href="/static/styles.css?v=8.45.0" rel="stylesheet"/>
+<link href="/static/workflow.css?v=8.45.0" rel="stylesheet"/>
+<script defer="" src="/static/library-navigation.js?v=8.58.62">
+</script>
+<script defer src="/static/task-guard.js?v=8.53.0"></script><link rel="stylesheet" href="/static/task-guard.css?v=8.50.0">
+<script defer="" src="/static/detail-cover.js?v=8.58.39">
+</script>
+<script defer="" src="/static/video.js?v=8.58.98">
+</script>
+<script defer="" src="/static/detail-artwork.js?v=8.58.62.1">
+</script>
+<link href="/static/theme.css?v=8.45.0" rel="stylesheet"/>
+<link href="/static/dialog-theme.css?v=8.58.36" rel="stylesheet"/>
+<link href="/static/detail.css?v=8.58.62.1" rel="stylesheet"/>
+<link href="/static/work-delete.css?v=8.58.36" rel="stylesheet"/>
+<script defer="" src="/static/work-delete.js?v=8.58.36">
+</script>
+<link href="/static/polish.css?v=8.58.62" rel="stylesheet"/>
+<link href="/static/samples.css?v=8.59.11" rel="stylesheet"/>
+<script defer="" src="/static/samples.js?v=8.59.11"></script>
+<script defer src="/static/openlist-video.js?v=8.59.15"></script>
+<script defer src="/static/detail-cache.js?v=8.58.98"></script>
+<link rel="stylesheet" href="/static/openlist-video.css?v=8.58.63"/>
+<link href="/static/detail-layout.css?v=8.58.77" rel="stylesheet"/><link href="/static/summary-view.css?v=8.58.11" rel="stylesheet"/><script defer src="/static/summary-view.js?v=8.58.98"></script><link rel="stylesheet" href="/static/work-quality.css?v=8.45.0"><script defer src="/static/work-quality.js?v=8.58.47"></script><script defer src="/static/ui-feedback.js?v=8.59.11"></script><link rel="stylesheet" href="/static/motion.css?v=8.59.11"><script src="/static/page-flow.js?v=8.58.62"></script><script src="/static/page-motion.js?v=8.59.23"></script><script defer src="/static/presentation.js?v=8.59.11"></script></head>
+<body class="metadata-detail">
+<main class="detail-shell">
+<header class="detail-navigation">
+<a href="/center/works" id="detail-back">
+     ← 返回作品库
+    </a>
+<a class="detail-brand" href="/center/home">
+<img alt="" src="/static/favicon.svg"/>
+<span>
+      映藏
+      <small>
+       PERSONAL LIBRARY
+      </small>
+</span>
+</a>
+</header>
+<section class="detail-page-heading">
+<div>
+<p>
+      PERSONAL COLLECTION
+     </p>
+<h2>
+      作品档案
+     </h2>
+</div>
+<section aria-label="详情封面总开关" class="detail-cover-preference">
+<label class="detail-cover-switch">
+<input aria-checked="true" aria-describedby="detail-cover-status" checked="" id="detail-cover-toggle" role="switch" type="checkbox"/>
+<span aria-hidden="true" class="switch-track">
+</span>
+<span>
+       隐藏封面
+       <small>
+         全部作品详情 · 仅封面
+       </small>
+</span>
+</label>
+<p aria-live="polite" id="detail-cover-status" role="status">
+      所有作品详情共用 · 与作品管理独立
+     </p>
+</section>
+</section>
+<p id="detail-status" role="status">
+    正在读取作品资料…
+   </p>
+<small id="detail-cache-status" class="text-muted" role="status"></small>
+<section class="detail-grid without-cover" hidden="" id="detail-content">
+<aside class="col-span-5 cover-column" hidden="" id="detail-cover-column">
+<div class="cover-heading">
+<span>
+       作品封面
+      </span>
+<small id="detail-cover-quality">
+       原图比例 · 完整呈现
+      </small>
+</div>
+<div class="cover-artwork">
+<div aria-haspopup="dialog" aria-label="查看或更换此作品封面" class="cover-display" role="button" tabindex="0">
+<img alt="作品高清封面" decoding="async" fetchpriority="high" id="detail-cover"/>
+<span class="cover-message" role="status">
+       正在加载高清封面…
+      </span>
+</div>
+<div class="cover-state">
+<span>
+       原始封面 · 等比例显示
+      </span>
+<span id="detail-state">
+</span>
+</div>
+<button id="cover-quick-original" type="button" class="cover-quick-original" aria-haspopup="dialog" hidden>
+ <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+ 查看原图
+</button>
+</div>
+</aside>
+<article class="detail-info"><header class="detail-title-block"><div class="detail-eyebrow">
+<span id="detail-code">
+</span>
+<span id="detail-date">
+</span>
+</div><h1 id="detail-title">
+</h1><p class="original-title" id="detail-title-ja">
+</p><section class="work-playback" id="openlist-panel" data-state="loading" aria-labelledby="openlist-heading">
+ <div class="work-playback-info">
+  <div class="work-playback-heading">
+   <h2 id="openlist-heading">云盘播放</h2>
+   <span id="openlist-binding" class="work-playback-state" role="status">正在检查关联</span>
+  </div>
+  <p id="openlist-filename" class="work-playback-file" hidden></p>
+  <p id="openlist-resume" class="work-playback-resume" hidden></p>
+ </div>
+ <div class="work-playback-actions">
+  <button class="detail-button work-play-button" type="button" id="openlist-play" disabled>
+   <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+   <span id="openlist-play-label">在线播放</span>
+  </button>
+  <button class="quiet-button" type="button" id="openlist-bind" disabled>关联视频</button>
+ </div>
+ <label class="work-playback-choices" id="openlist-choices" hidden><span>播放版本</span><select class="field" id="openlist-choice"></select></label>
+</section><div class="detail-editor-tools">
+<button class="quiet-button" id="detail-title-edit" type="button">
+       校对中日文标题
+      </button>
+</div></header><div class="detail-metadata" id="detail-overview"><section class="detail-facts-section" aria-labelledby="detail-facts-heading"><h2 id="detail-facts-heading">基本资料</h2><div class="fact-grid" id="detail-facts">
+</div></section><section aria-labelledby="detail-actors-heading" class="detail-section">
+<h2 id="detail-actors-heading">
+       参演演员
+      </h2>
+<div class="actor-chips" id="detail-actors">
+</div>
+</section><section aria-labelledby="detail-genres-heading" class="detail-section">
+<h2 id="detail-genres-heading">
+       题材与分类
+      </h2>
+<div class="genre-chips" id="detail-genres">
+</div>
+</section></div><aside aria-label="作品操作与个人记录" class="detail-sidebar"><section class="detail-action-card"><h2>作品操作</h2><footer class="detail-actions">
+<button class="detail-button" id="detail-favorite">
+       收藏作品
+      </button>
+<button class="detail-button" id="detail-refresh">
+       重新补全缺失字段
+      </button>
+<button class="quiet-button" id="detail-edit">
+       编辑资料
+      </button>
+<button class="quiet-button" data-delete-work="" disabled="" id="detail-delete">
+       删除作品
+      </button>
+</footer></section><section class="personal-card" hidden="" id="detail-personal">
+<header>
+<h2>
+      个人记录
+     </h2>
+<span>
+      仅保存在本机
+     </span>
+</header>
+<form id="personal-form">
+<label>
+      观看状态
+      <select name="watch_state">
+<option value="unwatched">
+        未看
+       </option>
+<option value="want">
+        想看
+       </option>
+<option value="watched">
+        已看
+       </option>
+<option value="watching">
+        观看中
+       </option>
+</select>
+</label>
+<label>
+      个人评分
+      <input max="10" min="0" name="rating" step="0.5" type="number"/>
+</label>
+<label class="personal-notes">
+      私人备注
+      <textarea name="notes" rows="3"></textarea>
+</label>
+<button class="detail-button">
+      保存个人记录
+     </button>
+</form>
+<p id="personal-status" role="status">
+</p>
+</section></aside></article>
+</section>
+<section class="detail-section summary-section summary-reading-panel" aria-labelledby="summary-heading">
+<header>
+<h2 id="summary-heading">
+        作品简介
+       </h2>
+<div class="summary-modes" role="group" aria-label="简介显示语言">
+<button type="button" data-summary-mode="zh" aria-pressed="true">中文</button>
+<button type="button" data-summary-mode="ja" aria-pressed="false">日文</button>
+<button type="button" data-summary-mode="both" aria-pressed="false">中日对照</button>
+</div></header>
+<div class="summary-pair" id="summary-text">
+<section id="summary-ja-block" hidden><div class="summary-language-label"><span id="summary-ja-label">日文 · 来源原文</span><button class="quiet-button" id="summary-copy-ja" type="button">复制日文</button></div><p id="detail-description-original" lang="ja"></p></section>
+<section id="summary-zh-block"><div class="summary-language-label"><span id="summary-zh-label">中文</span><button class="quiet-button" id="summary-copy-zh" type="button">复制中文</button></div><p id="detail-description" lang="zh-CN">正在读取简介…</p></section>
+</div>
+<div class="summary-tools"><button class="quiet-button" id="summary-toggle" type="button" aria-controls="summary-text" aria-expanded="true" hidden>收起全文</button><button class="quiet-button" id="summary-translate" type="button">重新翻译</button><button class="quiet-button" id="summary-fetch" type="button">重新获取简介</button><button class="quiet-button" id="summary-cancel" type="button" hidden>停止简介任务</button></div>
+<small aria-live="polite" id="summary-state" role="status"></small><a hidden id="summary-source" target="_blank" rel="noopener noreferrer">简介来源 ↗</a>
+<details id="summary-diagnostics" hidden><summary>查看简介来源状态</summary><ul></ul></details>
+</section>
+<section aria-labelledby="sample-heading" class="sample-gallery" hidden="" id="sample-gallery">
+<header class="sample-header">
+<div><p class="sample-eyebrow">OFFICIAL STILLS</p><div class="sample-heading-line"><h2 id="sample-heading"><button aria-controls="sample-body" aria-expanded="false" id="sample-visibility-toggle" type="button"><span id="sample-title">作品剧照</span><i aria-hidden="true"></i></button><span id="sample-count"></span></h2></div></div>
+<button class="quiet-button" id="sample-retry" type="button">重新获取缺失剧照</button>
+</header>
+<p aria-live="polite" id="sample-visibility-status" role="status">剧照已隐藏 · 与封面设置独立</p>
+<div hidden="" id="sample-body">
+<p aria-live="polite" id="sample-status" role="status">正在读取剧照资料…</p>
+<div class="sample-grid" id="sample-grid"></div>
+<details hidden="" id="sample-errors"><summary>查看来源状态</summary><ul></ul></details>
+</div>
+</section>
+<section id="detail-maintenance" class="detail-maintenance" aria-label="资料检查与来源" hidden><details class="detail-support"><summary>资料校验与来源</summary><section class="detail-section" id="detail-quality">
+<header>
+<h2>
+        元数据完整度
+       </h2>
+<span id="quality-score">
+</span>
+</header>
+<p id="quality-status">
+       正在检查已存元数据…
+      </p>
+<details>
+<summary>
+        字段来源与冲突候选
+       </summary>
+<div id="quality-sources">
+</div>
+</details>
+</section><p class="detail-source" id="detail-source">
+</p><details class="detail-source-list">
+<summary>
+       所有来源与同步记录
+      </summary>
+<div id="detail-all-sources">
+</div>
+</details></details><div id="detail-quality-anchor"></div></section>
+<dialog aria-label="作品剧照大图预览" id="sample-lightbox">
+<header><span id="sample-lightbox-count"></span><div><button id="sample-fullscreen" type="button">全屏</button><button aria-label="关闭剧照" id="sample-close" type="button">×</button></div></header>
+<div class="sample-lightbox-stage"><button aria-label="上一张" id="sample-prev" type="button">‹</button><img alt="作品剧照" id="sample-large"/><button aria-label="下一张" id="sample-next" type="button">›</button></div>
+<p id="sample-lightbox-status" role="status">← → 切换剧照 · Esc 关闭</p>
+</dialog>
+
+<dialog aria-labelledby="cover-actions-title" class="cover-actions-dialog" id="cover-actions-dialog">
+<header>
+<h2 id="cover-actions-title">
+      封面操作
+     </h2>
+<button class="quiet-button" id="cover-actions-close" type="button">
+      关闭
+     </button>
+</header>
+<p id="cover-actions-description">
+     只操作当前作品的封面，不影响作品资料及其他作品。
+    </p>
+<section class="cover-quality-panel">
+<span id="cover-quality-description">
+      正在读取原图分辨率…
+     </span>
+<button class="quiet-button" id="cover-upgrade-online" type="button">
+      查找高清原图
+     </button>
+</section>
+<div class="cover-options">
+<input accept="image/jpeg,image/png,image/webp" hidden="" id="detail-cover-file" type="file"/>
+<button id="cover-view-original" type="button">
+<strong>
+       查看高清原图
+      </strong>
+<small>
+       完整尺寸 · 不裁切
+      </small>
+</button>
+<button id="cover-upload-local" type="button">
+<strong>
+       上传更换封面
+      </strong>
+<small>
+       选择本机 JPEG、PNG 或 WebP 图片
+      </small>
+</button>
+<button id="cover-update-online" type="button">
+<strong>
+       更新此作品封面
+      </strong>
+<small>
+       检查其他资料源；无可用结果时保留原封面
+      </small>
+</button>
+</div>
+<p aria-live="polite" id="cover-actions-status" role="status">
+</p>
+</dialog>
+<dialog aria-label="高清封面原图" id="cover-original-dialog">
+<button class="quiet-button" id="cover-original-close" type="button">
+     关闭原图
+    </button>
+<img alt="作品高清封面原图" id="cover-original-image"/>
+</dialog>
+<dialog class="workflow-dialog" id="work-edit-dialog">
+<form id="work-edit-form">
+<header>
+<h2>
+       编辑作品资料
+      </h2>
+<button class="quiet-button" id="edit-close" type="button">
+       关闭
+      </button>
+</header>
+<div id="work-edit-fields">
+</div>
+<button class="detail-button">
+      保存资料
+     </button>
+<p id="work-edit-status" role="status">
+</p>
+</form>
+</dialog>
+<dialog class="openlist-dialog" id="openlist-picker" aria-labelledby="openlist-picker-title">
+<header><h2 id="openlist-picker-title">关联云盘视频</h2><button type="button" class="quiet-button" data-openlist-close>关闭</button></header>
+<div class="openlist-field"><label for="openlist-directory">OpenList 目录</label><input class="field" id="openlist-directory" value="/" maxlength="4096"></div>
+<div class="openlist-field"><label for="openlist-query">搜索文件名</label><input class="field" id="openlist-query" maxlength="200"></div>
+<div class="openlist-actions"><button class="detail-button" type="button" id="openlist-find-here">查找当前目录</button><button class="quiet-button" type="button" id="openlist-search">搜索索引</button><button class="quiet-button" type="button" id="openlist-list">浏览目录</button><button class="quiet-button" type="button" id="openlist-refresh-dir">刷新目录</button><button class="quiet-button" type="button" id="openlist-up" disabled>上一级</button></div>
+<ul class="openlist-files" id="openlist-files"></ul>
+<div class="openlist-actions"><button class="quiet-button" type="button" id="openlist-prev" hidden>上一页</button><button class="quiet-button" type="button" id="openlist-next" hidden>下一页</button></div>
+<form id="openlist-form">
+ <div class="openlist-field"><label for="openlist-path">确认文件路径</label><input class="field" id="openlist-path" maxlength="4096" required></div>
+ <div class="openlist-actions"><button class="detail-button" type="submit">确认关联此文件</button><button type="button" class="quiet-button" id="openlist-unlink" hidden>解除关联</button></div>
+</form>
+<p id="openlist-picker-status" class="openlist-muted" role="status"></p>
+</dialog>
+<dialog class="openlist-dialog openlist-player-dialog" id="openlist-player-dialog" aria-labelledby="openlist-player-title">
+ <header><h2 id="openlist-player-title">云盘播放</h2><button type="button" class="quiet-button" data-openlist-close autofocus>关闭</button></header>
+ <div id="openlist-stage" class="openlist-stage">
+  <video id="openlist-player" playsinline preload="metadata" aria-label="云盘视频播放器"></video>
+  <div class="player-message" id="openlist-message">
+   <span class="player-spinner" aria-hidden="true"></span><p id="openlist-player-status" role="status"></p>
+  </div>
+  <div id="openlist-controls" class="player-controls" aria-label="播放控制">
+   <label class="player-position"><span id="openlist-clock">0:00 / 0:00</span><input type="range" min="0" max="0" step="0.1" value="0" id="openlist-seek" aria-label="播放进度" disabled></label>
+   <div class="player-toolbar">
+    <button type="button" class="quiet-button" id="openlist-toggle" disabled>播放</button>
+    <label>音量 <input type="range" min="0" max="1" step="0.05" value="1" id="openlist-volume"></label>
+    <label>倍速 <select id="openlist-rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+    <button type="button" class="quiet-button" id="openlist-fullscreen" aria-pressed="false" disabled>全屏</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   映藏 · 演员与作品档案
+  </title>
+  <link href="/static/favicon.svg" rel="icon"/>
+  <link href="/static/styles.css?v=8.32.0" rel="stylesheet"/>
+  <link href="/static/workflow.css?v=8.32.0" rel="stylesheet"/>
+  <link href="/static/video.css?v=8.32.0" rel="stylesheet"/>
+  <link href="/static/ui.css?v=8.59.11" rel="stylesheet"/>
+  <link href="/static/studio.css?v=8.59.10" rel="stylesheet"/>
+  <link href="/static/reading-upgrade.css?v=8.58.99" rel="stylesheet"/>
+  <script defer="" src="/static/library-navigation.js?v=8.58.62">
+  </script>
+  <script defer src="/static/mode-switch.js?v=8.59.33"></script>
+  <script defer="" src="/static/ui-feedback.js?v=8.59.11">
+  </script>
+  <script defer src="/static/task-guard.js?v=8.59.16"></script>
+  <link rel="stylesheet" href="/static/task-guard.css?v=8.50.0">
+  <script defer="" src="/static/view-mode.js?v=8.59.17">
+  </script>
+  <script defer="" src="/static/metadata.js?v=8.32.0">
+  </script>
+  <script defer src="/static/actor-avatar-visibility.js?v=8.52.0"></script>
+  <script defer="" src="/static/actor-workspace.js?v=8.59.8">
+  </script>
+  <script defer="" src="/static/actor-add.js?v=8.59.8">
+  </script>
+  <script defer="" src="/static/work-manager.js?v=8.59.32">
+  </script>
+  <link href="/static/time-capsule.css?v=8.59.17" rel="stylesheet"/>
+  <script defer src="/static/time-capsule.js?v=8.59.22"></script>
+  <script defer src="/static/actor-decks.js?v=8.58.53"></script><script defer="" src="/static/studio.js?v=8.59.32">
+  </script>
+  <link href="/static/film-theme.css?v=8.32.0" rel="stylesheet"/>
+  <link href="/static/theme.css?v=8.32.0" rel="stylesheet"/>
+  <link href="/static/dialog-theme.css?v=8.58.90" rel="stylesheet"/>
+  <link href="/static/work-delete.css?v=8.58.36" rel="stylesheet"/>
+  <script defer="" src="/static/work-delete.js?v=8.58.36">
+  </script>
+  <link href="/static/polish.css?v=8.58.68" rel="stylesheet"/>
+  <link href="/static/mode-switch.css?v=8.59.33.1" rel="stylesheet"/>
+  <script defer="" src="/static/actor-groups.js?v=8.58.19">
+  </script>
+ <script defer src="/static/sidebar.js?v=8.57.0"></script><link rel="stylesheet" href="/static/work-quality.css?v=8.59.7"><script defer src="/static/work-quality.js?v=8.58.47"></script><script defer src="/static/quality-workflow.js?v=8.59.8"></script><link rel="stylesheet" href="/static/motion.css?v=8.59.17"><link rel="stylesheet" href="/static/filter-panels.css?v=8.59.11"><script defer src="/static/filter-panels.js?v=8.58.36"></script><link rel="stylesheet" href="/static/actor-decks.css?v=8.58.53.1"><script src="/static/page-flow.js?v=8.58.62"></script><script src="/static/page-motion.js?v=8.59.23"></script><script defer src="/static/presentation.js?v=8.59.22"></script></head>
+ <body class="studio-page has-mode-navigation">
+  <div hidden="" id="studio-backdrop">
+  </div>
+  <aside id="studio-sidebar">
+   <div class="studio-brand-row">
+    <a class="studio-brand" href="/center/home">
+     <img alt="" src="/static/favicon.svg"/>
+     <span>映藏<small>PERSONAL LIBRARY</small></span>
+    </a>
+   </div>
+   <nav aria-label="管理模块" id="studio-navigation">
+   </nav>
+   <p class="studio-local-note">
+    本地资料 · 随时回看
+    <br/>
+    网络采集由你主动发起
+   </p>
+  </aside>
+  <div class="studio-shell">
+   <header class="studio-topbar">
+    <button aria-expanded="false" aria-label="展开模块导航" class="ui-icon-button" id="studio-menu">
+     ☰
+    </button>
+    <div>
+     <p id="studio-breadcrumb">
+      演员与作品档案
+     </p>
+     <h1 id="studio-title">
+      正在加载
+     </h1>
+    </div>
+    <button class="btn-secondary" hidden="" id="studio-collection-progress">
+     查看采集进度
+    </button>
+    <button aria-pressed="true" class="btn-secondary" id="studio-view-toggle">
+     列表模式 · 显示封面
+    </button>
+    <span id="studio-top-note">
+     你的资料，保存在本机
+    </span>
+   </header>
+   <main id="studio-content">
+    <div class="studio-loading" role="status">
+     正在读取本地资料…
+    </div>
+   </main>
+  </div>
+  <dialog class="workflow-dialog workflow-wide" id="studio-dialog">
+   <div class="workflow-row">
+    <h2 id="studio-dialog-title">
+    </h2>
+    <button aria-label="关闭" class="icon-btn" id="studio-dialog-close">
+     <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18">
+      </path>
+     </svg>
+    </button>
+   </div>
+   <div id="studio-dialog-body">
+   </div>
+   <p class="video-status" id="studio-dialog-status" role="status">
+   </p>
+  </dialog>
+  <div hidden="" id="studio-toast" role="status">
+  </div>
+ </body>
+</html>

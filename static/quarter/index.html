@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时城 · 汐光大道</title>
+<script type="module" async src="parcels.js"></script>
+<link rel="modulepreload" href="three.module.min.js">
+<link rel="stylesheet" href="street.css"><link rel="icon" href="../favicon.svg"></head>
+<body><canvas tabindex="0" aria-label="汐光大道三维漫游，拖动环视，方向键或 WASD 行走"></canvas>
+<dialog aria-label="时城导航图">
+ <aside><div><small>CHRONO　/　ATLAS</small><h2>城市地图</h2></div>
+ <label><input type="search" placeholder="厂商 / 别名 / 番号前缀" aria-label="搜索厂商"></label>
+ <output></output><section></section></aside>
+ <canvas id="atlas" aria-label="城市俯视图，拖动平移，滚轮缩放，点击建筑前往"></canvas>
+ <div class="tools"><button id="locate">◎ 当前位置</button><button id="fit">全图</button><button id="closeMap">关闭 ×</button></div>
+ <span id="legend">● 当前位置　·　拖动平移　滚轮缩放　点选建筑前往</span>
+</dialog>
+<header><a href="/center/epoch">‹　纪元</a><div id="actions"><button id="quality" aria-label="切换电影画质" aria-pressed="false" title="精致画质适合漫游，电影画质适合截图">精致画质</button><button id="air" hidden>全城俯瞰</button><button id="map" hidden>城市地图　M</button></div><div>时城 <small>CHRONO CITY　/　02</small></div></header>
+<footer><div><small>H A R B O R　 D I S T R I C T</small><h1>汐光大道</h1></div>
+<nav aria-label="街区视点"></nav><p>拖动环视　·　WASD 行走　·　滚轮前进<br>H 隐藏界面　 /　 Esc 返回</p></footer>
+<div id="load" role="status">正在载入街区材质…</div>
+<script type="module" src="street.js"></script></body></html>

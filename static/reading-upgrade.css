@@ -1,0 +1,17 @@
+.studio-page #studio-content .home-dashboard{
+ background:var(--panel,#182022);color:var(--ink,#e7ecea);
+ border:1px solid var(--line,#ffffff24);box-shadow:none;
+ padding:clamp(16px,3vw,30px);min-height:0;margin-bottom:16px
+}
+.studio-page .home-dashboard::before,.studio-page .home-dashboard::after{content:none}
+.studio-page .home-dashboard h2{font-size:clamp(20px,3vw,30px);letter-spacing:normal}
+.studio-page .home-dashboard p{font-size:13px;margin-top:6px}
+#favorite-search input{max-width:620px}
+#add-work-lookup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+#add-work-lookup .field{width:100%;max-width:none;min-width:0;min-height:38px}
+#add-work-lookup .btn-primary{min-height:38px}
+#portrait-review-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.studio-page #studio-content .actor-dossier{gap:clamp(16px,3vw,28px);padding:clamp(14px,2vw,26px)}
+.dossier-actions{padding-block:8px 14px}
+.dossier-actions .dossier-delete{margin-inline-start:auto}
+@media(max-width:520px){#add-work-lookup{grid-template-columns:1fr}#add-work-lookup .btn-primary{justify-self:start}}

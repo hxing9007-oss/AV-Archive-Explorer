@@ -1,0 +1,161 @@
+{
+  "version": 7,
+  "priority": [
+    "r18dev",
+    "jav321",
+    "jav123",
+    "avgood",
+    "wikipedia",
+    "fc2",
+    "moodyz",
+    "libredmm",
+    "seesaa"
+  ],
+  "cache_seconds": 21600,
+  "timeout": 10,
+  "interval": 1.2,
+  "sources": {
+    "dmm": {
+      "name": "FANZA / DMM 官方 API",
+      "base_url": "https://api.dmm.com",
+      "enabled": true,
+      "endpoint": "https://api.dmm.com/affiliate/v3/ItemList",
+      "site": "FANZA",
+      "service": "digital",
+      "floor": "videoa",
+      "documentation_url": "https://affiliate.dmm.com/api/"
+    },
+    "fc2": {
+      "name": "FC2 官方",
+      "base_url": "https://adult.contents.fc2.com",
+      "enabled": true
+    },
+    "r18dev": {
+      "name": "R18.dev",
+      "base_url": "https://r18.dev",
+      "enabled": true
+    },
+    "javinfo": {
+      "name": "JAVINFO API",
+      "base_url": "https://api.javinfo.dev",
+      "enabled": true
+    },
+    "wikipedia": {
+      "name": "Wikipedia 公开演员资料与头像",
+      "base_url": "https://ja.wikipedia.org",
+      "enabled": true
+    },
+    "avgood": {
+      "name": "AVGood 公开资料",
+      "base_url": "https://avgood.com",
+      "enabled": true
+    },
+    "jav321": {
+      "name": "Jav321 公开作品资料",
+      "base_url": "https://www.jav321.com",
+      "enabled": true
+    },
+    "mgstage": {
+      "name": "MGStage",
+      "base_url": "https://www.mgstage.com",
+      "enabled": true
+    },
+    "avwiki": {
+      "name": "AV-Wiki 演员补全",
+      "base_url": "https://av-wiki.net",
+      "enabled": true
+    },
+    "jav123": {
+      "name": "JAV123 结构化公开资料",
+      "base_url": "https://jav123.com",
+      "enabled": true
+    },
+    "onepondo": {
+      "name": "一本道公开 JSON",
+      "base_url": "https://www.1pondo.tv",
+      "enabled": true
+    },
+    "caribbean": {
+      "name": "加勒比公开 JSON",
+      "base_url": "https://b.caribbeancom.com",
+      "enabled": true
+    },
+    "heyzo": {
+      "name": "HEYZO 公开资料",
+      "base_url": "https://www.heyzo.com",
+      "enabled": true
+    },
+    "avsox": {
+      "name": "AVSOX 公开资料",
+      "base_url": "https://avsox.host",
+      "enabled": true
+    },
+    "moodyz": {
+      "name": "MOODYZ 官方作品介绍",
+      "base_url": "https://moodyz.com",
+      "enabled": true
+    },
+    "libredmm": {
+      "name": "LibreDMM",
+      "base_url": "https://www.libredmm.com",
+      "enabled": true
+    },
+    "seesaa": {
+      "name": "Seesaa 作品説明资料",
+      "base_url": "https://seesaawiki.jp",
+      "enabled": true
+    }
+  },
+  "groups": {
+    "commercial": {
+      "name": "有码商业作品",
+      "enabled": true,
+      "priority": [
+        "r18dev",
+        "jav321",
+        "jav123",
+        "avgood",
+        "wikipedia",
+        "dmm",
+        "javinfo",
+        "moodyz",
+        "libredmm",
+        "seesaa"
+      ],
+      "source_options": {}
+    },
+    "amateur": {
+      "name": "素人编号作品",
+      "enabled": true,
+      "priority": [
+        "mgstage",
+        "avwiki",
+        "jav123",
+        "avgood",
+        "wikipedia",
+        "moodyz",
+        "libredmm",
+        "seesaa"
+      ],
+      "source_options": {}
+    },
+    "uncensored": {
+      "name": "无码与 FC2 作品",
+      "enabled": true,
+      "priority": [
+        "fc2",
+        "onepondo",
+        "caribbean",
+        "heyzo",
+        "avsox",
+        "jav123",
+        "avgood",
+        "wikipedia",
+        "moodyz",
+        "libredmm",
+        "seesaa"
+      ],
+      "source_options": {}
+    }
+  }
+}

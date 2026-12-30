@@ -1,0 +1,13 @@
+.single-work-delete{background:var(--surface,#19212e);color:var(--ink,#e8edf5);border:1px solid var(--stroke,#374456);border-radius:18px;width:min(600px,92vw);max-height:85dvh;overflow:auto;padding:26px;box-shadow:0 25px 100px #0008;font:14px/1.9 'Segoe UI','Microsoft YaHei',sans-serif}.single-work-delete::backdrop{background:#080e19ba;backdrop-filter:blur(5px)}.single-work-delete header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.single-work-delete h2{margin:0;font-size:19px}.single-work-delete p{overflow-wrap:anywhere;color:var(--ink-soft,#acb8ca);margin:12px 0}.single-work-delete strong{color:var(--highlight,#c7dba0)}.single-work-delete footer{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.single-work-delete button{padding:9px 16px;border:1px solid var(--stroke,#455166);border-radius:9px;background:var(--surface-raised,#263345);color:var(--ink,#e8edf5);cursor:pointer}.single-work-delete .delete-confirm{background:#733c49;border-color:#a26070;color:#ffe3e8}.single-work-delete button:disabled{opacity:.4;cursor:not-allowed}.single-work-delete .delete-warning{background:#413222;color:#edcd9b;padding:12px;border:1px solid #725638;border-radius:9px}.single-work-delete label{display:flex;gap:10px;align-items:flex-start}.single-work-delete input{margin-top:7px}.single-work-delete [data-status]:empty{display:none}[data-delete-work]{color:#e7aab6!important}
+.single-work-delete header,.single-work-delete footer,.delete-completion .studio-task-actions{flex-wrap:wrap}
+.delete-completion{display:grid;gap:12px;min-width:0}
+.delete-completion p{margin:0!important;color:var(--ink)!important}
+.delete-completion .studio-task-actions{margin:0;gap:8px}
+.single-work-delete progress,.delete-completion progress{display:block;width:100%;height:9px;border:0;border-radius:8px;overflow:hidden;accent-color:var(--highlight,#c7dba0);background:var(--surface-soft,#25303a);color:var(--highlight,#c7dba0)}
+.single-work-delete progress::-webkit-progress-bar,.delete-completion progress::-webkit-progress-bar{background:var(--surface-soft,#25303a)}
+.single-work-delete progress::-webkit-progress-value,.delete-completion progress::-webkit-progress-value{background:var(--highlight,#c7dba0)}
+.delete-filter{margin:12px 0;padding:12px!important}.delete-filter>.refine-section{margin:8px 0}
+.delete-filter>.refine-section[hidden]{display:none!important}
+.delete-filter .refine-section-fields{grid-template-columns:minmax(0,1fr)}
+.delete-filter .refine-section-fields>label{margin-bottom:8px}
+.delete-filter .refine-footer{margin-top:12px!important}

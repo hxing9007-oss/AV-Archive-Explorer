@@ -1,0 +1,158 @@
+/* Short composited feedback; no layout/blur animation or persistent GPU layers. */
+.library-notice{
+ position:fixed;inset:clamp(62px,8vh,82px) max(16px,env(safe-area-inset-right)) auto auto;
+ z-index:10900;display:flex;align-items:center;gap:9px;inline-size:max-content;
+ max-inline-size:min(360px,calc(100vw - 32px));padding:10px 13px;
+ border:1px solid #465961;border-radius:10px;background:#202b30;color:#e6eeeb;box-shadow:0 8px 22px #0004;
+ font-size:13px;line-height:1.45;overflow-wrap:anywhere;pointer-events:none
+}
+.library-notice-icon{
+ flex:none;display:grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;
+ font-size:13px;font-weight:700;color:#aacae0
+}
+.library-notice[data-kind="success"]{border-color:#425c50}.library-notice[data-kind="success"] .library-notice-icon{color:#b5d4b1}
+.library-notice[data-kind="error"]{border-color:#694b53}.library-notice[data-kind="error"] .library-notice-icon{color:#edabae}
+.library-notice[data-kind="warning"]{border-color:#67583f}.library-notice[data-kind="warning"] .library-notice-icon{color:#e2c18e}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}
+}
+html.restoring-library-position #studio-content,html.restoring-library-position .page-main{visibility:hidden}
+html[data-page-reveal="work"] .detail-shell,html[data-page-reveal="actor"] #studio-content{visibility:hidden}
+html[data-page-reveal] [data-shared-flight]{visibility:visible}
+html[data-page-pending="studio"] #studio-content>:not(.studio-loading),html[data-page-pending="catalog"] #catalog-view>:not(#app-status),html[data-settings-pending] #settings-content>:not(.studio-loading){visibility:hidden}
+html[data-shared-entry="work"] #detail-title,html[data-shared-entry="actor"] #workspace-portrait{opacity:0}
+html[data-shared-companion="actor"] .dossier-main>h2,html[data-shared-companion="work"] #detail-code{opacity:0}
+[data-motion-code]{display:inline-block}
+.shared-entry-bridge{position:fixed;z-index:35;pointer-events:none;transform-origin:0 0;overflow:hidden;overflow-wrap:anywhere;box-sizing:border-box}
+.shared-entry-portrait{display:grid;place-items:center}
+.shared-entry-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.shared-entry-artwork img{object-fit:contain}
+button,a.btn-primary,a.btn-secondary,[role="button"]{touch-action:manipulation}
+body .btn-primary,body .btn-secondary,body .btn-danger,body .btn-follow,body .ui-icon-button{
+ transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease,transform 90ms ease,opacity 120ms ease;
+}
+body button[aria-busy="true"]{cursor:progress}
+.ui-button-marker{position:fixed;z-index:11000;box-sizing:border-box;overflow:hidden;pointer-events:none;user-select:none}
+.ui-button-ripple>span{position:absolute;border-radius:50%;background:currentColor}
+.ui-button-success{display:grid;justify-items:end;align-items:center;padding-inline-end:5px}
+.ui-button-success>span{
+ display:grid;place-items:center;width:17px;height:17px;border-radius:50%;font-size:12px;font-weight:700;
+ background:var(--surface-raised,#25342f);color:var(--highlight,#b8d8c8);box-shadow:inset 0 0 0 1px currentColor
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog:not(.cinema-player){
+  opacity:0;translate:var(--dialog-shift,0 5px);scale:var(--dialog-scale,.989);
+  transition:opacity 150ms ease,translate 150ms ease,scale 150ms ease,display 150ms allow-discrete,overlay 150ms allow-discrete;
+ }
+ dialog:not(.cinema-player)[open]{opacity:1;translate:0 0;scale:1}
+ dialog:not(.cinema-player):not([open]),dialog:not(.cinema-player):not([open])::backdrop{pointer-events:none}
+ dialog:not(.cinema-player)::backdrop{
+  opacity:0;transition:opacity 150ms ease,display 150ms allow-discrete,overlay 150ms allow-discrete;
+ }
+ dialog:not(.cinema-player)[open]::backdrop{opacity:1}
+ @starting-style{
+  dialog:not(.cinema-player)[open]{opacity:0;translate:var(--dialog-shift,0 5px);scale:var(--dialog-scale,.989)}
+  dialog:not(.cinema-player)[open]::backdrop{opacity:0}
+ }
+}
+#sample-lightbox{--dialog-shift:0 0;--dialog-scale:1}
+.sample-thumb{transition:transform 140ms ease,border-color 120ms ease}
+.portrait-overlay{transition:opacity 140ms ease,transform 140ms ease}
+
+/* List rows must never lay out a cover while their columns switch. */
+#works-grid.text-list .card-image-wrap,.studio-work-list .studio-work-image[data-library-art]{display:none}
+#works-grid:not(.text-list) .card-list-new{display:none}
+
+/* A cover can lift without changing its card's place in the grid or time rail. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]){
+  --cover-hover-edge:#9dc5b6;
+  transition:scale 250ms cubic-bezier(.2,.72,.28,1),transform 260ms cubic-bezier(.15,.72,.27,1),border-color 250ms ease,box-shadow 250ms ease;
+ }
+ :is(.studio-work-card:not(.timeline-card),.release-card,[data-work-motion]){position:relative}
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]) :is(.cover,.studio-work-image,.release-cover,[data-work-art]):not([hidden]):has(img:not([hidden],[src$="/placeholder.svg"])){position:relative;overflow:hidden;isolation:isolate}
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]):hover:has(:is(.cover,.studio-work-image,.release-cover,[data-work-art]):not([hidden]) img:not([hidden],[src$="/placeholder.svg"])):not(.is-dragging *){
+  z-index:4;scale:1.06;border-color:var(--cover-hover-edge);box-shadow:0 10px 24px #0005;
+ }
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]):hover:has(:is(.cover,.studio-work-image,.release-cover,[data-work-art]):not([hidden]) img:not([hidden],[src$="/placeholder.svg"])):not(.is-dragging *)::after,
+ .actor-deck-link:hover .actor-deck-art:has(img:not([hidden],[src$="/placeholder.svg"]))::before{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ccecdf88,inset 0 0 6px #bcf5d42b;
+  animation:cover-edge-glint 510ms ease-out both;
+ }
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]):hover:not(.is-dragging *) :is(.cover,.studio-work-image,.release-cover,[data-work-art]):has(img:not([hidden],[src$="/placeholder.svg"]))::after,
+ .actor-deck-link:hover .actor-deck-art:has(img:not([hidden],[src$="/placeholder.svg"]))::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,#edfaff22 46%,#fff5 51%,#e6fbff15 58%,transparent 72%);
+  animation:cover-gloss-pass 720ms ease-out both;
+ }
+ .studio-page :is(.studio-actor-card[data-actor-card],.actor-portrait-trigger){transition:scale 250ms cubic-bezier(.2,.72,.28,1),border-color 250ms ease,box-shadow 250ms ease}
+ .studio-page .studio-actor-card[data-actor-card],.studio-page .studio-actor-card[data-actor-card] .studio-avatar{position:relative}
+ .studio-page :is(.studio-actor-card[data-actor-card],.actor-portrait-trigger):hover{z-index:4;scale:1.06;border-color:#9dc5b6;box-shadow:0 10px 24px #0005}
+ .studio-page .studio-actor-card[data-actor-card]:hover::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ccecdf88,inset 0 0 6px #bcf5d42b;animation:cover-edge-glint 510ms ease-out both;
+ }
+ .studio-page .studio-actor-card[data-actor-card]:hover .studio-avatar::after,.studio-page .actor-portrait-trigger:hover::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,#edfaff22 46%,#fff5 51%,#e6fbff15 58%,transparent 72%);
+  animation:cover-gloss-pass 720ms ease-out both;
+ }
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .ui-card-motion:not(.actor-deck-art),.text-list .work-card.ui-card-motion:hover{transform:var(--ui-card-transform,none)}
+ .ui-card-motion:not(.timeline-card,.actor-deck-art){position:relative}
+ .ui-card-motion:hover{z-index:4}
+ .ui-card-light-mask{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit;pointer-events:none}
+ .ui-card-light-mask>span{
+  position:absolute;top:-132px;left:-152px;width:304px;height:264px;
+  background:radial-gradient(ellipse,rgba(204,245,225,.19) 0%,rgba(170,226,202,.09) 38%,transparent 72%);
+ }
+}
+@keyframes cover-gloss-pass{from{transform:translateX(-105%);opacity:0}18%{opacity:.72}82%{opacity:.54}to{transform:translateX(105%);opacity:0}}
+@keyframes cover-edge-glint{from{opacity:0}34%{opacity:.46}to{opacity:.14}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]):not(:has(:is(.cover,.studio-work-image,.release-cover,[data-work-art]):not([hidden]) img:not([hidden],[src$="/placeholder.svg"]))) :is([data-motion-code],[data-motion-title],.release-meta>strong,.card-title>button,.studio-work-body h3>a,.release-card-body h3),
+ .actor-deck-link [data-motion-title]{
+  display:inline-block;max-inline-size:100%;transform-origin:left center;
+  transition:scale 250ms cubic-bezier(.2,.72,.28,1),text-shadow 250ms ease;
+ }
+ .release-card:not(:has(.release-cover img)) .release-card-body h3{display:block;width:fit-content}
+ :is(.work-card,.studio-work-card,.release-card,[data-work-motion]):hover:not(.is-dragging *):not(:has(:is(.cover,.studio-work-image,.release-cover,[data-work-art]):not([hidden]) img:not([hidden],[src$="/placeholder.svg"]))) :is([data-motion-code],[data-motion-title],.release-meta>strong,.card-title>button,.studio-work-body h3>a,.release-card-body h3),
+ .actor-deck-link:hover [data-motion-title]{
+  scale:1.05;text-shadow:0 0 10px #c7f2d257;
+  background:linear-gradient(90deg,currentColor 40%,#e1ffe7 49%,#f5fff7 51%,currentColor 60%) 100% 50%/300% 100% no-repeat;
+  background-clip:text;-webkit-text-fill-color:transparent;
+  animation:work-title-gloss 720ms ease-in-out both;
+ }
+}
+@keyframes work-title-gloss{from{background-position-x:100%}to{background-position-x:0%}}
+
+/* Keep card overhang in the content gutter without changing intentional rail and image clipping. */
+#works-grid:not(.text-list),.studio-grid:not(.studio-work-list),.release-grid{overflow:visible;margin-inline:-9px;padding-inline:9px}
+@media(max-width:700px){
+ #works-grid:not(.text-list),.studio-grid:not(.studio-work-list),.release-grid{margin-inline:0;padding-inline:8px}
+ :is(.work-card,.studio-work-card,.release-card){transform-origin:center center}
+}
+
+.presentation-image-loading{background-image:linear-gradient(112deg,transparent 20%,var(--media-sheen,#809b9326) 47%,transparent 75%);background-size:240% 100%;background-position:100% 0}
+@media(prefers-reduced-motion:no-preference){
+ .presentation-image-loading{animation:media-sheen 720ms ease-out both}
+ .presentation-image-pending{opacity:0}
+}
+@keyframes media-sheen{from{background-position:110% 0}to{background-position:0 0}}
+
+:is(.new-badge,.studio-badge.good,.cinema-work-badge,.cinema-shelf-label,.universe-work-state,.studio-feedback .is-on,.sample-thumb small){
+ border:1px solid var(--media-badge-border,#b1d4c060);border-radius:6px;
+ background:var(--media-badge-bg,#192b2deb);color:var(--media-badge-fg,#edf7f1);
+ font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;
+}
+:is(.new-badge,.cinema-work-badge,.cinema-shelf-label,.universe-work-state,.sample-thumb small){backdrop-filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){
+ body button,body a,body [role="button"],dialog[open],dialog::backdrop,.sample-thumb,.sample-thumb img,.portrait-overlay{animation:none!important;transition:none!important}
+ :is(.work-card,.studio-work-card,.release-card):has(:is(.cover,.studio-work-image,.release-cover) img){transition:none!important}
+ :is(.work-card,.studio-work-card,.release-card):hover:has(:is(.cover,.studio-work-image,.release-cover) img):not(.is-dragging *){scale:none}
+ :is(.work-card,.studio-work-card,.release-card)::after,:is(.work-card,.studio-work-card,.release-card) :is(.cover,.studio-work-image,.release-cover)::after{content:none!important}
+ .studio-page :is(.studio-actor-card[data-actor-card],.actor-portrait-trigger){transition:none!important;scale:none!important}
+ .studio-page .studio-actor-card[data-actor-card]::after,.studio-page .studio-actor-card[data-actor-card] .studio-avatar::after,.studio-page .actor-portrait-trigger::before{content:none!important}
+}

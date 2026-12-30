@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="dark">
+ <title>时光剧场 · 映藏</title>
+ <link rel="icon" href="/static/favicon.svg">
+ <link rel="stylesheet" href="/static/time-theater.css?v=6">
+ <link rel="stylesheet" href="/static/mode-switch.css?v=8.59.33.1">
+ <script defer src="/static/mode-switch.js?v=8.59.33"></script>
+ <script type="module" src="/static/time-theater.mjs?v=5"></script>
+</head>
+<body class="theater-page has-mode-navigation" data-mode="epoch">
+ <div class="theater-controls">
+ <header class="theater-top"><a href="/center/epoch">← 纪元</a><strong>时光剧场</strong>
+  <span id="source"></span><button id="change-source" type="button" hidden>切换数据源</button>
+  <button id="compare-open" type="button" disabled>数据库对比</button>
+  <a class="health-entry" href="/center/epoch/theater/database-health">数据管理</a>
+  <button id="reset" type="button" hidden>返回主舞台</button>
+ </header>
+ <section id="holding-dock" aria-label="作品展示控制" hidden>
+  <div id="holding-tools" class="holding-tools">
+   <button id="spectrum-toggle" type="button" aria-controls="spectrum" aria-pressed="false">作品光谱</button>
+   <label>收录高亮 <select id="holding-accent"><option value="all">关 · 全部作品</option><option value="matched">突出已收录</option><option value="missing">突出未收录</option></select></label>
+   <label>只看 <select id="holding-filter"><option value="all">全部作品</option><option value="matched">已收录</option><option value="missing">未收录</option><option value="unmatched">待确认</option></select></label>
+   <label>突出强度 <select id="holding-strength"><option value="0">正常</option><option value="1">轻度</option><option value="2" selected>强调</option></select></label>
+   <div id="holding-stats" aria-label="当前年份及专题的个人收录统计"></div>
+  </div>
+ </section>
+ </div>
+ <main>
+  <section class="source-selection" id="selection" aria-labelledby="selection-title">
+   <div class="selection-intro"><h1 id="selection-title">时光剧场</h1><p>选择一座档案库，沿发行年份浏览。</p></div>
+   <div class="source-choices">
+    <button class="source-choice personal-choice" type="button" data-source-choice="library" disabled><strong>我的数据库</strong><span>个人入库作品的发行史</span><small data-source-status>正在核对规模…</small></button>
+    <button class="source-choice reference-choice" type="button" data-source-choice="r18" disabled><strong>R18 数据库</strong><span>离线资料库的发行史</span><small data-source-status>正在检查本地资料库…</small></button>
+   </div>
+   <p id="source-error" role="status"></p>
+  </section>
+  <section class="stage" id="theater-stage" aria-labelledby="heading" hidden>
+   <div id="backdrop" aria-hidden="true"></div>
+   <div id="scene">
+    <div class="bill"><p id="scope-label">发行档案</p><h1 id="heading">时光剧场</h1>
+     <p id="summary" role="status" aria-live="polite">正在读取本地发行索引…</p>
+     <div id="year-features" class="year-features" aria-label="当年资料概况">
+      <p id="year-change" hidden></p><p id="year-actors" hidden></p><p id="year-prefixes" hidden></p>
+     </div>
+     <div id="spotlight"></div>
+    </div>
+    <section id="spectrum" hidden aria-label="作品光谱">
+     <div class="spectral-bar"><strong>作品光谱</strong><span id="spectrum-count" role="status"></span>
+      <button id="sp-prev" aria-label="上一页光谱">‹</button><button id="sp-next" aria-label="下一页光谱">›</button></div>
+     <div id="sp-months" aria-label="月份分布"></div>
+     <div id="sp-map" aria-label="按厂商分组的作品"></div>
+     <div id="sp-info" aria-live="polite"></div>
+    </section>
+    <div id="posters" aria-label="年度代表作品"></div>
+   </div>
+  </section>
+  <section id="year-dock" aria-label="年份控制" hidden>
+   <div class="time-controls" id="time-controls">
+    <output id="dock-year" aria-label="正在展示的发行年份"></output>
+    <div class="transport">
+     <button id="first" title="最早年份" aria-label="最早年份">|‹</button>
+     <button id="prev" aria-label="上一年">‹</button>
+     <button id="play" aria-pressed="false">播放</button>
+     <button id="next" aria-label="下一年">›</button>
+     <button id="last" title="最新年份" aria-label="最新年份">›|</button>
+     <select id="speed" aria-label="演变速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
+    </div>
+    <div class="scrubber"><div id="decades" role="group" aria-label="年份快速跳转"></div><input id="year" type="range" aria-label="发行年份"></div>
+    <button id="unknown" aria-pressed="false" hidden>日期不明</button>
+   </div>
+  </section>
+  <section id="comparison" class="program comparison" aria-labelledby="comparison-title" hidden>
+   <header><div><h2 id="comparison-title">数据库对比</h2><p>按规范化番号匹配，重合数和收录比例按 R18 发行年份归组。收录比例以当前厂商的 R18 去重作品数为分母。</p></div><button id="compare-close" type="button">返回剧场</button></header>
+   <p id="compare-status" role="status"></p>
+   <div class="compare-legend"><span>我的数据库</span><span>R18 数据库</span></div>
+   <div id="compare-years" aria-label="双库发行年份"></div>
+   <div class="compare-controls">
+    <label>厂商 <select id="compare-maker"><option value="">全部厂商</option></select></label>
+    <label>收录关系 <select id="compare-membership"><option value="all">全部 R18 记录</option><option value="matched">个人已收录</option><option value="missing">个人未收录</option><option value="unmatched">番号不可比对</option></select></label>
+   </div>
+   <div id="compare-makers" aria-label="厂商收录比例"></div>
+   <div id="compare-actions" class="compare-controls"></div>
+   <div id="compare-works"></div>
+   <button id="compare-more" type="button" hidden>展开更多作品</button>
+  </section>
+  <section class="program" id="program" hidden aria-label="年度节目单">
+   <section class="era" id="era" hidden aria-labelledby="era-title"><h2 id="era-title">发行轨迹</h2><div id="history"></div></section>
+   <div class="credits">
+    <section aria-labelledby="makers-title"><h2 id="makers-title">厂商</h2><div id="makers"></div></section>
+    <section aria-labelledby="actors-title"><h2 id="actors-title">活跃演员</h2><div id="actors"></div></section>
+    <section aria-labelledby="series-title"><h2 id="series-title">系列</h2><div id="series"></div></section>
+   </div>
+   <section class="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">作品档案</h2><div id="works"></div><button id="more" hidden>展开更多作品</button>
+   </section>
+  </section>
+ </main>
+ <dialog id="record" aria-labelledby="record-title">
+  <div class="focus-tools">
+   <div><button id="focus-prev" type="button" aria-label="上一部作品">‹</button><output id="focus-position" tabindex="-1"></output><button id="focus-next" type="button" aria-label="下一部作品">›</button></div>
+   <form method="dialog"><button aria-label="关闭作品档案">×</button></form>
+  </div>
+  <div id="record-body"></div>
+ </dialog>
+</body>
+</html>

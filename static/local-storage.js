@@ -1,0 +1,15 @@
+(() => {
+ 'use strict';const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function api(path,data){const r=await fetch(path,{cache:'no-store',...(data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})}),d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'本地保存操作失败');return d;}
+ async function render(node){
+  const panel=document.createElement('details');panel.className='studio-panel';panel.innerHTML='<summary>本地资料保存 · 正在检查</summary><p class="studio-note" role="status">正在核对项目内的封面文件…</p>';node.append(panel);
+  try{const d=await api('/api/studio/local-storage');if(!panel.isConnected)return;const markup=`<summary>本地资料保存 · ${d.local_covers.toLocaleString()} / ${d.works.toLocaleString()} 部已有封面</summary><p class="studio-note">标题、演员、分类、简介与翻译均保存在本地数据库。有效本地封面和剧照会直接读取；只有缺失内容或主动刷新时才访问来源。</p><p class="studio-note">作品资料：<code>${esc(d.metadata_path)}</code><br>封面原图：<code>${esc(d.cover_directory)}</code><br>作品剧照：<code>${esc(d.sample_directory)}</code></p><p class="studio-note">待保存 ${d.pending_count} 部；${d.deferred_count} 部近期获取失败或已取消，暂缓自动重试；${d.unavailable_count} 部尚无有效封面来源。新入库作品会在空闲时自动检查本地封面。</p><div class="studio-modal-actions"><button class="btn-primary" data-local-fill>保存缺失封面到本地</button><button class="btn-secondary" data-local-cancel hidden>取消保存</button></div><p class="studio-note" role="status" data-local-status>全部文件保存在当前项目目录，普通清理缓存不会移除这些正式封面。</p>`;
+   const content=document.createElement('template');content.innerHTML=markup;const summary=panel.querySelector('summary'),nextSummary=content.content.querySelector('summary');summary.textContent=nextSummary.textContent;nextSummary.remove();for(const child of [...panel.children])if(child!==summary)child.remove();panel.append(content.content);
+   const status=panel.querySelector('[data-local-status]'),button=panel.querySelector('[data-local-fill]'),cancel=panel.querySelector('[data-local-cancel]');let id;
+   if(d.active_task)button.textContent='查看本地保存进度';
+   button.onclick=async()=>{button.disabled=true;try{const current=await api('/api/studio/local-storage'),task=current.active_task?{id:current.active_task}:await api('/api/studio/local-storage/fill',{});id=task.id;cancel.hidden=false;while(panel.isConnected){const t=await api('/api/studio/tasks/'+id);status.textContent=t.message+' · '+t.done+'/'+t.total;if(!['queued','running','paused','cancelling'].includes(t.state)){status.textContent=t.result?.message||t.message;break;}await new Promise(resolve=>setTimeout(resolve,1200));}}catch(e){status.textContent=e.message;}finally{button.disabled=false;button.textContent='保存缺失封面到本地';cancel.hidden=true;}};
+   cancel.onclick=async()=>{try{await api('/api/studio/tasks/'+id+'/control',{action:'cancel'});status.textContent='正在取消，已保存的资料和封面会保留。';}catch(e){status.textContent=e.message;}};
+  }catch(e){panel.querySelector('summary').textContent='本地资料保存';panel.querySelector('[role=status]').textContent=e.message;}
+ }
+ window.LocalStorageUI={render};
+})();

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="dark">
+ <title>电影馆 · 映藏</title>
+ <link rel="icon" href="/static/favicon.svg">
+ <link rel="stylesheet" href="/static/actor-timeline.css?v=8.59.0">
+ <link rel="stylesheet" href="/static/cinema.css?v=8.59.15">
+ <link rel="stylesheet" href="/static/mode-switch.css?v=8.59.33.1">
+ <link rel="stylesheet" href="/static/cinema-gallery.css?v=8.59.15">
+ <link rel="stylesheet" href="/static/filter-panels.css?v=8.59.11">
+ <script defer src="/static/mode-switch.js?v=8.59.33"></script>
+ <script defer src="/static/view-mode.js"></script>
+ <script defer src="/static/cinema-motion.js?v=8.58.68"></script>
+ <script defer src="/static/actor-timeline.js?v=8.59.23"></script>
+ <script defer src="/static/cinema-light.js?v=8.58.99"></script>
+ <script defer src="/static/cinema-rail.js?v=8.59.21"></script>
+ <script defer src="/static/cinema-transitions.js?v=8.59.11"></script>
+ <script defer src="/static/cinema-player.js?v=8.59.15"></script>
+ <script defer src="/static/cinema-gallery.js?v=8.59.23"></script>
+ <script defer src="/static/cinema.js?v=8.59.23"></script>
+<script defer src="/static/presentation.js?v=8.59.11"></script><script defer src="/static/ui-feedback.js?v=8.59.11"></script><link rel="stylesheet" href="/static/motion.css?v=8.59.11"></head>
+<body class="studio-page cinema-page has-mode-navigation" data-mode="cinema">
+ <div id="cinema-home">
+ <header class="cinema-top">
+  <div class="cinema-brand-row"><a class="cinema-brand" href="/center/cinema"><img src="/static/favicon.svg" alt="">映藏</a></div>
+ </header>
+ <main class="cinema-main">
+  <section class="cinema-intro"><div class="cinema-title"><h1>电影馆</h1></div><div class="cinema-intro-actions">
+   <button class="btn-secondary" id="cinema-program-open" type="button" aria-haspopup="dialog">主题放映</button>
+   <button class="btn-secondary" id="cinema-search-open">全局搜索 <kbd>Ctrl K</kbd></button>
+  </div></section>
+  <section class="cinema-section cinema-stage-shell" aria-labelledby="cinema-shelf-title">
+   <div class="cinema-stage-backdrop" id="cinema-stage-backdrop" aria-hidden="true"></div>
+   <header><h2 id="cinema-shelf-title">立体演员展厅</h2><div class="cinema-stage-tools">
+    <button class="btn-secondary" id="cinema-stage-toggle" type="button" aria-pressed="false">舞台模式</button>
+    <button class="btn-secondary" id="cinema-edit">编辑展厅</button>
+    <button class="btn-secondary" id="cinema-stage-theme" type="button" aria-haspopup="dialog" hidden>主题</button>
+    <button class="btn-secondary" id="cinema-stage-tour" type="button" aria-pressed="false" hidden>自动巡礼</button>
+    <button class="btn-secondary" id="cinema-prev" aria-label="上一个演员">←</button><button class="btn-secondary" id="cinema-next" aria-label="下一个演员">→</button>
+   </div></header>
+   <div class="cinema-rail cinema-shelf" id="cinema-shelf" tabindex="0" aria-label="立体演员展厅" hidden></div>
+   <p class="cinema-empty" id="cinema-shelf-empty" role="status">正在读取展厅…</p>
+   <div class="cinema-stage-caption" id="cinema-stage-caption" hidden>
+    <div class="cinema-stage-copy" id="cinema-stage-copy" aria-live="polite"></div>
+    <div class="cinema-stage-actions"><button class="btn-secondary" id="cinema-stage-gallery" type="button">进入画廊</button>
+     <button class="btn-secondary" id="cinema-stage-play" type="button">播放代表作</button></div>
+   </div>
+  </section>
+  <button class="btn-secondary cinema-library-toggle" id="cinema-library-toggle" type="button" hidden aria-controls="cinema-directory" aria-expanded="false">⌃ 演员库</button>
+  <section class="cinema-section cinema-directory" id="cinema-directory" aria-labelledby="cinema-actors-title">
+   <header><h2 id="cinema-actors-title">演员库</h2><form id="cinema-actors-form">
+    <input name="q" type="search" maxlength="100" aria-label="演员姓名" placeholder="按姓名搜索">
+    <select name="kind" aria-label="播放状态"><option value="all">全部演员</option><option value="playable">有可播放作品</option><option value="empty">暂无可播放作品</option></select>
+    <select name="sort" aria-label="排序"><option value="name">按姓名</option><option value="playable">按可播放数量</option><option value="recent">按入库时间</option></select>
+    <details class="cinema-actor-filter"><summary>组合筛选</summary><div class="cinema-actor-filter-fields">
+     <label>发行年份<input type="text" name="year" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="例如 2024"></label>
+     <label>最少作品数<input type="number" name="min_works" min="0" max="999999" placeholder="不限"></label>
+     <label>演员收藏<select name="favorite"><option value="">不限</option><option value="yes">已收藏</option><option value="no">未收藏</option></select></label>
+     <label>已看作品<select name="watched"><option value="">不限</option><option value="yes">有已看</option><option value="no">暂无已看</option></select></label>
+     <label>制作商<input name="maker" maxlength="160" placeholder="厂商原名"></label>
+     <label>R18 星域<select name="region"><option value="">全部星域</option></select></label>
+    </div></details>
+   </form></header>
+   <nav class="cinema-actor-index" id="cinema-actor-index" aria-label="演员姓名索引" hidden></nav>
+   <div class="cinema-grid" id="cinema-actors"></div>
+   <p id="cinema-actors-status" class="studio-note" role="status"></p>
+   <footer class="cinema-grid-pages" id="cinema-pages" hidden><button class="btn-secondary" id="cinema-page-prev">上一页</button><span></span><button class="btn-secondary" id="cinema-page-next">下一页</button></footer>
+  </section>
+ </main>
+ </div>
+ <main class="cinema-gallery" id="cinema-gallery" aria-labelledby="cinema-gallery-title" hidden>
+  <header class="gallery-top"><button class="btn-secondary" id="cinema-gallery-back" type="button">← 返回电影馆</button><h1 id="cinema-gallery-title">作品展厅</h1><button class="btn-secondary gallery-panorama-toggle" id="cinema-panorama-toggle" type="button" aria-label="在纪元星穹定位演员" title="在纪元星穹定位演员"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-34 12 12)"/><circle cx="12" cy="12" r="2"/><path d="M19 2v5m-2.5-2.5h5M5 17v5m-2.5-2.5h5"/></svg></button></header>
+  <div class="gallery-message" id="cinema-gallery-status" role="status" hidden></div>
+  <div class="gallery-body" id="cinema-gallery-body"></div>
+  <footer class="gallery-root" id="cinema-gallery-root">
+   <i class="gallery-connector" aria-hidden="true"></i>
+   <button type="button" class="gallery-face" id="cinema-gallery-face" aria-label="回到初始作品"></button>
+   <strong id="cinema-gallery-name"></strong><small id="cinema-gallery-count"></small>
+   <div id="cinema-gallery-switch" class="gallery-switch" role="group" aria-label="切换展厅演员"></div>
+  </footer>
+ </main>
+ <dialog class="cinema-dialog cinema-search" id="cinema-search" aria-labelledby="cinema-search-title">
+  <header><h2 id="cinema-search-title">全局搜索</h2><button class="btn-secondary" data-close>关闭</button></header>
+  <input id="cinema-search-field" type="search" maxlength="100" placeholder="演员、番号、厂商或系列" aria-label="搜索演员、番号、厂商或系列">
+  <div id="cinema-search-results" class="cinema-results" aria-live="polite"><p class="studio-note">搜索本地演员、作品、星域或系列</p></div>
+ </dialog>
+ <dialog class="cinema-dialog cinema-program" id="cinema-program" aria-labelledby="cinema-program-title">
+  <header><h2 id="cinema-program-title">主题放映</h2><button class="btn-secondary" data-close>关闭</button></header>
+  <div class="cinema-program-options" aria-label="可播作品队列">
+   <button class="btn-secondary" type="button" data-program="recent">近期新入库</button>
+   <button class="btn-secondary" type="button" data-program="unwatched">未看待播精选</button>
+   <button class="btn-secondary" type="button" data-program="rated">高分典藏</button>
+   <button class="btn-secondary" type="button" data-program="random">手气不错 · 随机连播</button>
+  </div>
+  <p id="cinema-program-status" class="studio-note" role="status"></p>
+ </dialog>
+ <dialog class="cinema-dialog cinema-editor" id="cinema-editor" aria-labelledby="cinema-edit-title">
+  <header><h2 id="cinema-edit-title">编辑展厅</h2><button class="btn-secondary" data-close>完成</button></header>
+  <details class="cinema-preset" id="cinema-preset"><summary>展厅主题预设</summary>
+   <div class="cinema-preset-tools">
+    <label>主题 <select id="cinema-preset-theme"><option value="frequent">常看精选</option><option value="recent">近期新入库</option><option value="region">厂商主题展台</option><option value="rated">高分典藏</option></select></label>
+    <label id="cinema-preset-region-input" hidden>星域 <select id="cinema-preset-region"></select></label>
+    <button type="button" class="btn-secondary" id="cinema-preset-preview">预览布置</button>
+    <button type="button" class="btn-primary" id="cinema-preset-apply" hidden>应用此主题</button>
+   </div><p class="studio-note" id="cinema-preset-status" role="status"></p>
+  </details>
+  <p class="studio-note">拖动演员调整顺序，或使用上下按钮。</p><ol id="cinema-editor-list"></ol><p class="studio-note" id="cinema-editor-status" role="status"></p>
+ </dialog>
+ <div id="cinema-notice" class="cinema-notice" role="status" hidden></div>
+ <aside id="cinema-feedback" class="cinema-feedback" aria-label="观后快速反馈" hidden>
+  <div><strong id="cinema-feedback-code"></strong><span id="cinema-feedback-status" role="status"></span></div>
+  <button id="cinema-feedback-favorite" class="btn-secondary" type="button" aria-pressed="false">收藏</button>
+  <div id="cinema-feedback-stars" class="cinema-feedback-stars" role="group" aria-label="作品评分"></div>
+  <button id="cinema-feedback-close" class="btn-secondary" type="button" aria-label="关闭观后反馈">×</button>
+ </aside>
+</body>
+</html>

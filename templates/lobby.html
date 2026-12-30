@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="dark">
+ <title>映藏 · 主大厅</title>
+ <link rel="icon" href="/static/favicon.svg">
+ <link rel="stylesheet" href="/static/mode-switch.css?v=8.59.33.1">
+ <link rel="stylesheet" href="/static/lobby.css?v=8.59.24">
+ <script defer src="/static/mode-switch.js?v=8.59.33"></script>
+</head>
+<body class="lobby-page has-mode-navigation" data-mode="lobby">
+ <main class="lobby" id="launch-lobby" aria-labelledby="lobby-title">
+  <header class="lobby-heading">
+   <img class="lobby-mark" src="/static/favicon.svg" alt="" width="44" height="44">
+   <h1 id="lobby-title">映藏</h1>
+   <p>收藏作品，在光影和星图里重新发现它们。</p>
+  </header>
+  <nav class="lobby-portals" aria-label="选择模式">
+   <a class="lobby-portal lobby-reading" data-mode-switch="reading" href="/center/home"
+      aria-labelledby="lobby-reading" aria-describedby="lobby-reading-detail">
+    <span class="lobby-art" aria-hidden="true"></span>
+    <div class="lobby-copy">
+     <h2 id="lobby-reading">阅览</h2>
+     <p id="lobby-reading-detail">整理作品、演员和收藏，维护数据库与补全资料。</p>
+    </div>
+    <span class="lobby-arrow" aria-hidden="true">↗</span>
+   </a>
+   <a class="lobby-portal lobby-cinema" data-mode-switch="cinema" href="/center/cinema"
+      aria-labelledby="lobby-cinema" aria-describedby="lobby-cinema-detail">
+    <span class="lobby-art" aria-hidden="true"></span>
+    <div class="lobby-copy">
+     <h2 id="lobby-cinema">舞台</h2>
+     <p id="lobby-cinema-detail">浏览演员展厅与作品时间轴，选片或继续放映。</p>
+    </div>
+    <span class="lobby-arrow" aria-hidden="true">↗</span>
+   </a>
+   <a class="lobby-portal lobby-epoch" data-mode-switch="epoch" href="/center/epoch"
+      aria-labelledby="lobby-epoch" aria-describedby="lobby-epoch-detail">
+    <span class="lobby-art" aria-hidden="true"></span>
+    <div class="lobby-copy">
+     <h2 id="lobby-epoch">纪元</h2>
+     <p id="lobby-epoch-detail">前往纪元，探索演员星穹与历史都市。</p>
+    </div>
+    <span class="lobby-arrow" aria-hidden="true">↗</span>
+   </a>
+  </nav>
+ </main>
+</body>
+</html>
