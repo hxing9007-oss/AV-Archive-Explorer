@@ -2,8 +2,9 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时城 · 汐光大道</title>
 <script type="module" async src="parcels.js"></script>
 <link rel="modulepreload" href="three.module.min.js">
+<link rel="stylesheet" href="interior.css">
 <link rel="stylesheet" href="street.css"><link rel="icon" href="../favicon.svg"></head>
-<body><canvas tabindex="0" aria-label="汐光大道三维漫游，拖动环视，方向键或 WASD 行走"></canvas>
+<body><canvas tabindex="0" aria-label="汐光大道三维漫游，拖动环视，方向键或 WASD 行走，按住 Shift 加速"></canvas>
 <dialog aria-label="时城导航图">
  <aside><div><small>CHRONO　/　ATLAS</small><h2>城市地图</h2></div>
  <label><input type="search" placeholder="厂商 / 别名 / 番号前缀" aria-label="搜索厂商"></label>
@@ -13,7 +14,44 @@
  <span id="legend">● 当前位置　·　拖动平移　滚轮缩放　点选建筑前往</span>
 </dialog>
 <header><a href="/center/epoch">‹　纪元</a><div id="actions"><button id="quality" aria-label="切换电影画质" aria-pressed="false" title="精致画质适合漫游，电影画质适合截图">精致画质</button><button id="air" hidden>全城俯瞰</button><button id="map" hidden>城市地图　M</button></div><div>时城 <small>CHRONO CITY　/　02</small></div></header>
+<button id="door" hidden>进入 S1 大楼　E</button>
+<div id="interior" hidden>
+ <div class="lobbyTop"><button id="outside">‹　返回街道</button><div><strong id="tenant"></strong><span id="floorName"></span></div><button id="origin">复位视角</button></div>
+ <div class="lobbyBottom"><output id="hint"></output><div id="floors"></div><span>拖动环视　·　WASD 行走　·　E 互动　·　Esc 返回</span></div>
+ <dialog id="directory" aria-label="选择楼层"><h2>楼层导览</h2><div></div><button>取消</button></dialog>
+ <div id="exhibitBar" hidden>
+  <select id="archiveGroup" hidden aria-label="选择展区"><option value="series">系列</option><option value="prefix">番号前缀</option><option value="year">发行年份</option></select>
+  <button id="filter">筛选</button>
+  <button id="pageBack" aria-label="上一批">‹</button>
+  <span id="selection" aria-live="polite"></span>
+  <button id="pageNext" aria-label="下一批">›</button>
+  <button id="requery" title="重新读取本地资料">刷新</button>
+ </div>
+ <dialog id="archiveFind" aria-label="查找展品">
+  <form><h2>查找展品</h2>
+   <input type="search" name="q" placeholder="输入中文或日文名称" maxlength="200" aria-label="展品关键词">
+   <select size="8" name="index" aria-label="选择展品"></select>
+   <div><button type="button">取消</button><button type="submit">前往展位</button></div>
+  </form>
+ </dialog>
+ <dialog id="filters" aria-label="筛选展品">
+  <form><h2>筛选展品</h2>
+   <label><span>番号或标题</span><input name="q" maxlength="200" placeholder="输入番号、中文或日文标题"></label>
+   <label>发行年份<select name="year"></select></label>
+   <label>番号前缀<select name="prefix"></select></label>
+   <label>系列<select name="series"></select></label>
+   <label>关联演员<select name="actor"></select></label>
+   <label><input type="checkbox" name="favorites"> 仅看我的收藏</label>
+   <div><button type="button" data-clear>重置</button><button type="submit">应用筛选</button></div>
+  </form>
+ </dialog>
+ <dialog id="record" aria-labelledby="recordName">
+  <div class="recordHeader"><span id="recordKind"></span><div><button id="prevRecord" aria-label="上一件">‹</button><button id="nextRecord" aria-label="下一件">›</button><button id="closeRecord">返回展厅　×</button></div></div>
+  <div id="recordBody"><h2 id="recordName"></h2><div id="recordText"></div></div>
+  <div id="recordLinks"></div>
+ </dialog>
+</div>
 <footer><div><small>H A R B O R　 D I S T R I C T</small><h1>汐光大道</h1></div>
-<nav aria-label="街区视点"></nav><p>拖动环视　·　WASD 行走　·　滚轮前进<br>H 隐藏界面　 /　 Esc 返回</p></footer>
+<p>拖动环视　·　WASD 行走　·　按住 Shift 加速<br>滚轮前进　·　H 隐藏界面　·　Esc 返回</p></footer>
 <div id="load" role="status">正在载入街区材质…</div>
 <script type="module" src="street.js"></script></body></html>

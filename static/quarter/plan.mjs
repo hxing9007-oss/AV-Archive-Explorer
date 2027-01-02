@@ -9,6 +9,14 @@ export function site(city,slot){
  const lot=city?.lots[slot];
  return lot?[lot.x,lot.z]:core[slot].slice(0,2);
 }
+// Measure in the building's own axes. The doorway follows the tenant,
+// including an existing library with a different persistent lot assignment.
+export function atS1Door(lot,pos){
+ if(lot?.tenant?.interior!=='s1')return false;
+ const x=pos.x-lot.x,z=pos.z-lot.z,c=Math.cos(lot.yaw),s=Math.sin(lot.yaw);
+ const depth=x*s+z*c-lot.d*.5;
+ return Math.abs(x*c-z*s)<3.65&&depth>=-1&&depth<=7;
+}
 export function plan(data){
  const lots=[],roads=[],rings=[];
  const tenants=new Map(data.items.map(t=>[t.slot,t]));

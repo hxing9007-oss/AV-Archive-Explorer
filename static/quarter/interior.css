@@ -1,0 +1,71 @@
+#exhibitBar{
+ position:absolute;left:50%;top:87px;transform:translateX(-50%);
+ pointer-events:auto;display:flex;align-items:center;max-width:96vw;
+ border:1px solid #e3bb7d6b;background:#15111ee8;border-radius:24px;padding:3px;
+ color:#f5d8aa;font-size:13px;gap:2px;white-space:nowrap
+}
+#exhibitBar[hidden],#exhibitBar [hidden],#filters [hidden],#record [hidden]{display:none}
+#interior #exhibitBar button{background:transparent;border:0;padding:7px 14px}
+#interior #exhibitBar button:enabled:hover{background:#ffdfac;color:#37241b}
+#interior #exhibitBar button:disabled{opacity:.36;cursor:default}
+#selection{max-width:43vw;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 6px}
+#interior :is(#filters,#record,#archiveFind)[open]{
+ display:flex;flex-direction:column;color:#fbf1dd;pointer-events:auto;text-shadow:none;
+ background:linear-gradient(143deg,#312837,#17151e 48%,#16151c);border:1px solid #bb9a68a6;
+ width:min(420px,92vw);height:fit-content;max-height:91dvh;padding:24px;box-shadow:0 24px 70px #0e091748
+}
+#filters form,#filters label{display:grid;gap:7px;min-width:0}
+#archiveFind form{display:grid;min-width:0;gap:14px;overflow:auto}
+#archiveFind form>div{display:flex;justify-content:space-between}
+#archiveFind select,#exhibitBar select,#archiveFind input{
+ color:#ffe7c0;background:#241d29;border:1px solid #ebc68c52;border-radius:14px;
+ font:inherit;min-width:0;padding:7px
+}
+#archiveFind option{padding:8px;white-space:normal}
+#archiveFind option:checked{color:#221b21;background:#f1d4a6}
+#archiveFind select{overflow-y:auto;scrollbar-width:thin}
+#archiveFind input{padding:12px}
+#filters form{gap:17px;overflow:auto;scrollbar-width:thin;padding:3px}
+#filters label{font-size:13px;color:#ddc8a7}
+#filters label:has([type=checkbox]){display:block}
+#filters input[type=checkbox]{width:auto;accent-color:#edc481}
+#filters :is(input:not([type=checkbox]),select){
+ font:inherit;font-size:14px;background:#13131c;color:#fff4da;border:1px solid #dbc0954d;
+ padding:11px;border-radius:7px;width:100%;min-width:0
+}
+#filters form>div,.recordHeader,#recordLinks{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#interior #filters [type=submit],#recordLinks a{background:#f5d59d;color:#271e23}
+#interior #record[open]{
+ margin:auto 2vw auto auto;width:clamp(330px,33vw,520px);max-height:85dvh;gap:18px
+}
+#record::backdrop{background:linear-gradient(90deg,transparent,#100b1611 48%,#100a166b);backdrop-filter:none}
+#recordBody{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;padding-right:5px}
+#recordKind{letter-spacing:.14em;font-size:12px;color:#eed5b2}
+.recordHeader{flex-wrap:wrap}
+.recordHeader>div{display:flex;align-items:center;gap:5px}
+#interior .recordHeader button:not(#closeRecord){padding:3px 12px;font-size:20px}
+#recordName{margin:0;font-size:clamp(18px,1.5vw,26px);line-height:1.6;overflow-wrap:anywhere}
+#recordText{line-height:1.65;overflow-wrap:anywhere}
+#recordText .original{font-size:13px;color:#c0afbc;margin-top:5px}
+#recordText dl{display:grid;grid-template-columns:5em 1fr;gap:12px;margin:22px 0}
+#recordText dt{color:#cdb799}#recordText dd{margin:0;min-width:0}
+#recordText p{display:block;text-align:left;font-size:14px;white-space:pre-wrap}
+.credits h3{font-size:13px;color:#cdb799;font-weight:500}
+#recordText .credits button{
+ width:100%;margin-bottom:6px;border-radius:10px;background:#ffffff08;
+ padding:9px 12px;text-align:left;font-size:13px;border-color:#d7b16a36
+}
+#recordText .credits button:hover{background:#fff1ce21;color:#ffeabc}
+.credits span{float:right;font-size:12px;color:#cdb799}
+.credits button div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.credits button .original{margin-top:1px;font-size:12px}
+#recordLinks{flex-wrap:wrap}
+#recordLinks a,#recordLinks button,#interior #closeRecord{font-size:13px;border-radius:22px;padding:9px 14px}
+#interior:has(#record[open]) :is(.lobbyTop,.lobbyBottom,#exhibitBar){visibility:hidden}
+@media(max-width:820px){
+ #interior #record[open]{width:96vw;margin:auto auto 2vh;max-height:48dvh;padding:14px;gap:10px}
+ #exhibitBar{top:78px}
+ #interior #exhibitBar button{padding:6px 10px}
+ #selection{max-width:36vw}
+}
+@media(max-height:580px){#exhibitBar{top:62px}.lobbyTop{padding:10px 2vw}}

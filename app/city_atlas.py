@@ -26,7 +26,7 @@ def entries(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))['items']
 
 
-def tenants(db):
+def _catalog(db):
     folder = db.data_dir
     names = defaultdict(set)
     labels = {}
@@ -55,8 +55,10 @@ def tenants(db):
     if index.is_file():
         try:
             with readonly(index.resolve()) as con:
-                for i in range(0, len(rows), 400):
-                    ids = [identity(r['code']) for r in rows[i:i+400]]
+                missing = [identity(code) for code, studio in rows
+                           if len(manual.get(code_prefix(code)) or names.get(key(studio), ())) != 1]
+                for i in range(0, len(missing), 400):
+                    ids = missing[i:i+400]
                     for k, mid, name in con.execute('SELECT w.key,w.maker,m.name FROM works w JOIN makers m ON m.id=w.maker '
                             'WHERE w.key IN (' + ','.join('?' for _ in ids) + ')', ids):
                         if mid.isdecimal() and int(mid)>0:
@@ -86,12 +88,14 @@ def tenants(db):
     # Multiple catalog IDs sometimes represent one label. Require both
     # identical English spelling and a shared local series before coalescing.
     representatives = defaultdict(list)
+    merged = {}
     for mid in sorted(list(counts)):
         group = representatives[key(labels[mid])]
         target = next((other for other in group if counts[other].keys() & counts[mid].keys()), None)
         if target is None:
             group.append(mid)
         else:
+            merged[mid] = target
             counts[target].update(counts.pop(mid))
             actors[target].update(actors[mid])
             aliases[target].update(aliases[mid])
@@ -99,12 +103,78 @@ def tenants(db):
     for mid, hist in counts.items():
         items.append(dict(id=mid, name=labels[mid], aliases=sorted(aliases[mid]), count=sum(hist.values()),
                           prefixes=dict(hist.most_common())))
-    return sorted(items, key=lambda t: (-t['count'], t['id'])), actors, len(rows)-len(codes)
+    for code, mid in codes.items():
+        if mid in merged:
+            codes[code] = merged[mid]
+    return sorted(items, key=lambda t: (-t['count'], t['id'])), actors, len(rows)-len(codes), codes
+
+
+def tenants(db):
+    return _catalog(db)[:3]
+
+
+def s1_tenant(items):
+    # The offline catalogue's ID wins over spelling and over mutable lot numbers.
+    for item in items:
+        if item['id'] == '3152':
+            return item
+    matches = [t for t in items if key(t['name']) in {'s1', 's1no1style'}]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _membership_stamp(db):
+    index = db.data_dir/'cache/chrono-city/history.sqlite3'
+    files = [db.path, index, db.data_dir/'cinema_r18_analysis.json',
+             db.data_dir/'cinema_manufacturers.json']
+    files.extend(path.with_name(path.name+'-wal') for path in (db.path,index))
+    stamp = []
+    for path in files:
+        try:
+            info = path.stat()
+            stamp.append((info.st_ino, info.st_size, info.st_mtime_ns))
+        except FileNotFoundError:
+            stamp.append(None)
+    return (str(db.path), str(db.data_dir), getattr(db, 'epoch', 0), *stamp)
+
+
+def _membership(db, *, refresh=False):
+    # Only retain the small local code -> maker projection. No covers, portraits
+    # or private source rows are cached. Never stamp a concurrent update as fresh.
+    stamp = _membership_stamp(db)
+    cache = getattr(db, '_city_membership', None)
+    if not refresh and cache and stamp == cache[0]:
+        return cache[1], cache[2]
+    items, _, _, codes = _catalog(db)
+    if stamp == _membership_stamp(db):
+        db._city_membership = (stamp, items, codes)
+    return items, codes
+
+
+def building_codes(db, maker, *, refresh=False):
+    with _lock:
+        items, codes = _membership(db, refresh=refresh)
+    tenant = next((item for item in items if item['id'] == maker), None)
+    if tenant is None:
+        raise StudioError('该厂商已不在时城，请返回城市刷新地图', 404)
+    return tenant, [code for code, mid in codes.items() if mid == maker]
+
+
+def s1_codes(db):
+    with _lock:
+        items, codes = _membership(db)
+    tenant = s1_tenant(items)
+    return [code for code, mid in codes.items() if tenant and mid == tenant['id']]
 
 
 def atlas(db):
     with _lock:
-        items, actors, skipped = tenants(db)
+        stamp = _membership_stamp(db)
+        items, actors, skipped, codes = _catalog(db)
+        if stamp == _membership_stamp(db):
+            db._city_membership = (stamp, [dict(t) for t in items], codes)
+        s1 = s1_tenant(items)
+        if s1:
+            s1['interior'] = 's1'
         file = db.data_dir / 'chrono-city-lots-v1.json'
         slots = json.loads(file.read_text('utf-8')) if file.exists() else {}
         if not isinstance(slots, dict) or any(type(n)!=int or n<0 for n in slots.values()) or len(set(slots.values()))!=len(slots):

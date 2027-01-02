@@ -398,6 +398,39 @@ def install_routes(app):
     mimetypes.add_type('application/javascript','.mjs',strict=True)
     api=APIRouter(prefix='/api/studio/chrono-city',dependencies=[Depends(local_request)])
 
+    @api.get('/interior/summary')
+    def interior_summary(maker: str = Query(min_length=1, max_length=250)):
+        from .city_interiors import summary
+        return summary(app.state.db, maker)
+
+    @api.get('/interior/inventory')
+    def interior_inventory(maker: str = Query(min_length=1, max_length=250), refresh: bool = False):
+        from .city_interiors import inventory
+        return inventory(app.state.db, maker, refresh)
+
+    @api.get('/interior/works')
+    def interior_works(maker: str = Query(min_length=1, max_length=250),
+                       q: str = Query('', max_length=200), year: int | None = Query(None, ge=0, le=2100),
+                       series: str | None = Query(None, max_length=1000), prefix: str = Query('', max_length=100),
+                       actor: int | None = Query(None, ge=1, le=9223372036854775807),
+                       page: int = Query(1, ge=1, le=1000000), favorites: bool = False):
+        from .city_interiors import works
+        return works(app.state.db, maker, q=q, year=year, series=series, prefix=prefix,
+                     actor=actor, page=page, favorites=favorites)
+
+    @api.get('/interior/actors')
+    def interior_actors(maker: str = Query(min_length=1, max_length=250),
+                        q: str = Query('', max_length=200), year: int | None = Query(None, ge=0, le=2100),
+                        series: str | None = Query(None, max_length=1000), prefix: str = Query('', max_length=100),
+                        page: int = Query(1, ge=1, le=1000000)):
+        from .city_interiors import actors
+        return actors(app.state.db, maker, q=q, year=year, series=series, prefix=prefix, page=page)
+
+    @api.get('/s1/portraits')
+    def portraits(after: int = Query(0, ge=0, le=9223372036854775807)):
+        from .s1_interior import portraits as s1_portraits
+        return s1_portraits(app.state.db, app.state.chrono_city.private, after)
+
     @api.get('/streets')
     def streets():
         from .city_atlas import atlas

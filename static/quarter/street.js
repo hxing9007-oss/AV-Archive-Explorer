@@ -12,7 +12,7 @@ import {canalReflection} from './reflection.js';
 import {parterre,waterfront,farShore} from './bay.js';
 import {square,terraces} from './harbor.js';
 import {fountain} from './fountain.js';
-import {plan} from './plan.mjs';
+import {plan,atS1Door} from './plan.mjs';
 import {districts} from './district.js';
 import {atlas} from './atlas.js';
 import {fabric} from './fabric.js';
@@ -22,12 +22,9 @@ import {eyeHeight,blocked,indexCollision} from '../chrono-walk.mjs';
 
 const canvas=document.querySelector('canvas'),status=document.querySelector('#load');
 const world={bounds:{minX:-11.48,maxX:11.48,minZ:-57,maxZ:48},solids:[]};
-const views=[
- ['主街',-2.6,1.72,34,1,6,-27],
- ['光环广场',-7.92,1.79,-9.4,1,6,-27],
- ['沿街橱窗',24.62,1.86,29,26.46,2.64,23],
- ['俯瞰',14,23,21,0,6,-27]
-];
+const home={px:-2.6,pz:34,tenant:{name:'汐光大道'}};
+const streetTarget=new T.Vector3(1,6,-27);
+const walkSpeed=2.62;
 async function init(){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;
@@ -240,6 +237,7 @@ async function init(){
  let update=()=>{},toggle=()=>{},trip=null;
  const air=document.querySelector('#air');
  const extent=city?.limit||55;
+ camera.position.set(home.px,eyeHeight,home.pz);
  if(city?.rings.length){
   world.bounds={minX:-extent,maxX:extent,minZ:-extent,maxZ:extent};
   update=districts(f,scene,city,world,green);
@@ -248,7 +246,6 @@ async function init(){
   reflect=canalReflection(renderer,scene,camera);
   camera.far=Math.max(1300,extent*6);
   // Include the same nearby details the street camera will see on its first draw.
-  camera.position.fromArray(views[0],1);
   update(camera.position,film);
  }
  status.textContent='正在准备光照与街景…';
@@ -263,31 +260,64 @@ async function init(){
   if(!event.persisted){glow.dispose();reflect?.dispose();f.promenade?.dispose();}
  });
  const keys=new Set(),velocity=V(),aim=new T.Euler(0,0,0,'YXZ');
- let moving=false,last=0,flight,wheel=0,drag,dirty=true;
+ let moving=false,last=0,flight=false,wheel=0,drag,dirty=true,sprinting=false;
+ let room=null,entering=false,press=null;
+ const door=document.querySelector('#door');
+ const s1=city?.lots.find(lot=>lot.tenant?.interior==='s1');
+ const canEnter=()=>!flight&&!trip&&atS1Door(s1,camera.position);
+ const streetLabel=canvas.ariaLabel;
+ function clearMotion(){
+  keys.clear();sprinting=false;wheel=0;velocity.set(0,0,0);drag=press=null;
+ }
+ function leaveRoom(){
+  room?.dispose();room=null;
+  document.body.classList.remove('indoors');
+  canvas.ariaLabel=streetLabel;
+  clearMotion();canvas.focus();wake();
+ }
+ async function enterRoom(){
+  if(room||entering||!canEnter())return;
+  entering=true;clearMotion();door.textContent='正在开启大堂…';
+  try{
+   const {openInterior}=await import('./interior.js');
+   if(document.querySelector('dialog').open||!canEnter())return;
+   clearMotion();
+   const inside=await openInterior({lot:s1,wake,leave:leaveRoom,renderer,street:scene,clearMotion});
+   if(document.querySelector('dialog').open||!canEnter()){inside.dispose();return}
+   room=inside;
+   document.body.classList.add('indoors');
+   document.body.classList.remove('clean');
+   canvas.ariaLabel='S1 大楼，拖动环视，WASD 行走，E 互动';
+   canvas.focus();wake();
+  }catch(error){
+   console.error(error);status.textContent='大堂加载失败，请重新进入';status.hidden=false;
+   setTimeout(()=>status.hidden=true,3500);
+  }finally{entering=false;door.textContent='进入 S1 大楼　E'}
+ }
+ door.onclick=enterRoom;
  for(const x of [-19,19])world.solids.push({x,z:-52,width:19,depth:3.5});
  indexCollision(world);
- const nav=document.querySelector('nav'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const pivot=V(-1.55,-.92,-23);
  let orbit=null;
  function aerial(a,p,r){
   return V(Math.sin(a)*Math.cos(p),Math.sin(p),Math.cos(a)*Math.cos(p)).multiplyScalar(r).add(pivot);
  }
  function go(l){
-  keys.clear();velocity.set(0,0,0);wheel=0;drag=null;
+  clearMotion();
   orbit=l?null:{a:.318,p:.346,r:146,az:.318,pitch:.346,radius:146};
-  const from=camera.position.clone(),to=l?V(l.px,l.home?views[0][2]:eyeHeight,l.pz):aerial(orbit.a,orbit.p,orbit.r);
+  const from=camera.position.clone(),to=l?V(l.px,eyeHeight,l.pz):aerial(orbit.a,orbit.p,orbit.r);
   const view=camera.clone();view.position.copy(to);
-  view.lookAt(l?.home?V(1,6,-27):l?V(l.x,Math.min(6,2+.2*to.distanceTo(V(l.x,2,l.z))),l.z):pivot);
+  view.lookAt(l===home?streetTarget:l?V(l.x,Math.min(6,2+.2*to.distanceTo(V(l.x,2,l.z))),l.z):pivot);
   flight=!l;
   trip={from,to,start:performance.now(),q:new T.Quaternion().setFromEuler(aim),end:view.quaternion,
    height:Math.max(86,to.distanceTo(from)*.39,from.y,to.y)};
   
   air.textContent=l?'全城俯瞰':'返回街道';
   document.querySelector('h1').textContent=l?l.tenant.name:'时城全景';
-  for(const b of nav.children)b.setAttribute('aria-pressed',String(l?.home===true&&b===nav.firstChild));
   wake();
  }
- air.onclick=()=>{if(orbit)go({home:true,x:1,z:-27,px:-2.6,pz:34,tenant:{name:'汐光大道'}});else go(null)};
+ air.onclick=()=>go(orbit?home:null);
  function advance(t){
   const {from,to,start,q,end,height}=trip;
   const u=reduce.matches?1:Math.min(1,Math.max(0,(t-start)/1650));
@@ -302,19 +332,6 @@ async function init(){
   if(u===1)trip=null;
   dirty=true;
  }
- function pick(i){
-  trip=null;orbit=null;air.textContent='全城俯瞰';document.querySelector('h1').textContent='汐光大道';
-  const [,x,y,z,tx,ty,tz]=views[i];
-  camera.position.set(x,y,z);camera.lookAt(tx,ty,tz);
-  aim.setFromQuaternion(camera.quaternion);flight=i===3;
-  velocity.set(0,0,0);wheel=0;
-  [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  wake();
- }
- views.forEach(([label],i)=>{
-  const b=document.createElement('button');b.textContent=label;
-  b.onclick=()=>{pick(i);canvas.focus();};nav.append(b);
- });
  function wake(){dirty=true;if(!moving){moving=true;last=performance.now();requestAnimationFrame(draw);}}
  let walking=false,slow=0;
 
@@ -342,12 +359,20 @@ async function init(){
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();wake();
  }
  function draw(t){
-  if(document.querySelector('dialog').open){keys.clear();wheel=0;velocity.set(0,0,0);moving=false;return}
+  if(document.querySelector('dialog').open){clearMotion();moving=false;return}
   const dt=Math.min(.05,Math.max(.001,(t-last)/1000));last=t;
   const held=(a,b)=>Number(keys.has(a)||keys.has(b));
   const dx=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft');
   const dz=held('KeyS','ArrowDown')-held('KeyW','ArrowUp');
-  const v=V(dx,0,dz).normalize().multiplyScalar(flight?Math.max(6,camera.position.y*.39):2.62);
+  if(room){
+   room.draw(renderer,dx,dz,wheel,dt);
+   wheel*=Math.exp(-dt*10);
+   if(keys.size||Math.abs(wheel)>.01)requestAnimationFrame(draw);
+   else moving=false;
+   return;
+  }
+  const speed=flight?Math.max(6,camera.position.y*.39):walkSpeed*(sprinting&&!trip?2:1);
+  const v=V(dx,0,dz).normalize().multiplyScalar(speed);
   v.z+=wheel;wheel*=Math.exp(-dt*10);
   v.applyAxisAngle(V(0,1,0),aim.y);
   velocity.lerp(v,reduce.matches?1:1-Math.exp(-dt*14));
@@ -358,9 +383,6 @@ async function init(){
    if(city?.rings.length?(Math.hypot(pos.x,pos.z)>extent-1||(!flight&&blocked(pos.x,pos.z,world))):
      (flight?Math.abs(pos.x)>8.7||Math.abs(pos.z)>55:blocked(pos.x,pos.z,world)))pos[axis]=prev;
   }
-  if(!flight&&!trip)pos.y=eyeHeight+.14*Math.max(T.MathUtils.smoothstep(Math.abs(pos.x),5.2,5.72),
-   T.MathUtils.smoothstep(-pos.z,44.3,44.85),T.MathUtils.smoothstep(pos.z,46,46.6))+
-   (f.promenade?.stepAt(pos.x,pos.z)??0);
   let easing=false;
   if(orbit&&!trip){
    const o=orbit,factor=reduce.matches?1:1-Math.exp(-dt*9);
@@ -373,6 +395,11 @@ async function init(){
   }
   if(trip)advance(t);
   else camera.quaternion.setFromEuler(aim);
+  // Settle on the actual pavement in the arrival frame, before a door can open.
+  if(!flight&&!trip)pos.y=eyeHeight+.14*Math.max(T.MathUtils.smoothstep(Math.abs(pos.x),5.2,5.72),
+   T.MathUtils.smoothstep(-pos.z,44.3,44.85),T.MathUtils.smoothstep(pos.z,46,46.6))+
+   (f.promenade?.stepAt(pos.x,pos.z)??0);
+  door.hidden=!canEnter();
   const near=pos.y>95?8:pos.y>38?2:.07;
   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
   const blend=T.MathUtils.smoothstep(pos.y,12,46);
@@ -411,10 +438,21 @@ async function init(){
   if(walking||easing||trip||keys.size||velocity.lengthSq()>.00001||Math.abs(wheel)>.01)requestAnimationFrame(draw);
   else moving=false;
  }
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
- canvas.onlostpointercapture=()=>drag=null;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);press=drag=[e.clientX,e.clientY];};
+ canvas.onpointerup=e=>{
+  if(room&&press&&room.pick(e.clientX,e.clientY))clearMotion();
+  press=drag=null;
+ };
+ canvas.onlostpointercapture=()=>press=drag=null;
+ canvas.onpointerleave=()=>room?.hover();
  canvas.onpointermove=e=>{
+  if(room&&!drag){room.hover(e.clientX,e.clientY);return}
   if(!drag)return;
+  if(press&&Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)press=null;
+  if(room){
+   room.turn(e.clientX-drag[0],e.clientY-drag[1]);
+   drag=[e.clientX,e.clientY];wake();return;
+  }
   if(orbit){
    orbit.az-=(e.clientX-drag[0])*.004;
    orbit.pitch=T.MathUtils.clamp(orbit.pitch+(e.clientY-drag[1])*.003,.295,1.42);
@@ -425,36 +463,45 @@ async function init(){
   drag=[e.clientX,e.clientY];wake();
  };
  canvas.onwheel=e=>{
-  if(orbit){
+  if(room&&document.querySelector('#interior dialog[open]'))return;
+  if(!room&&orbit){
    orbit.radius=T.MathUtils.clamp(orbit.radius*Math.exp(e.deltaY*.0011),89,extent*2.05);
    wake();return;
   }
   wheel=T.MathUtils.clamp(wheel+e.deltaY*.045,-9,9);wake();};
  window.onkeydown=e=>{
+  if(room){
+   if(room.key(e)){clearMotion();return}
+   if(!/^(Key[WASD]|Arrow(Left|Right|Up|Down))$/.test(e.code))return;
+   e.preventDefault();keys.add(e.code);wake();return;
+  }
   if(document.querySelector('dialog').open){
    if(e.code==='Escape'){e.preventDefault();toggle()}
    return;
   }
+  // Track Shift separately so the modifier alone never starts the render loop.
+  sprinting=e.shiftKey;
   // WebView2 can supply the letter without a physical code for virtual keyboards.
   const mapKey=e.code==='KeyM'||(!e.code&&(e.key==='m'||e.key==='M'));
   if(mapKey&&!e.repeat&&!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
    // The map focuses its search field synchronously. Keep this keystroke out of it.
-   e.preventDefault();keys.clear();wheel=0;velocity.set(0,0,0);toggle();return;
+   e.preventDefault();clearMotion();toggle();return;
   }
-  if(e.code==='Escape')location.href='/center/epoch';
+  if(e.code==='KeyE'&&!door.hidden&&!e.repeat){enterRoom();return}
+  if(e.code==='Escape'&&!e.repeat)location.href='/center/epoch';
   if(e.code==='KeyH'&&!e.repeat){document.body.classList.toggle('clean');canvas.focus();}
   if(/^(Key[WASD]|Arrow(Left|Right|Up|Down))$/.test(e.code)){e.preventDefault();keys.add(e.code);wake();}
  };
- window.onkeyup=e=>keys.delete(e.code);
- window.onblur=()=>{keys.clear();wheel=0;velocity.set(0,0,0);};
+ window.onkeyup=e=>{keys.delete(e.code);sprinting=e.shiftKey;};
+ window.onblur=clearMotion;
  document.querySelector('dialog').onclose=wake;
  window.onresize=resize;
- resize();pick(0);
+ camera.lookAt(streetTarget);
+ aim.setFromQuaternion(camera.quaternion);
+ resize();
  if(city?.rings.length){
   toggle=atlas(city,camera,go);
   air.hidden=false;
-  const reset=document.createElement('button');reset.textContent='全景复位';reset.onclick=()=>{go(null);canvas.focus()};
-  nav.append(reset);
  }
  // Keep a truthful indicator while the browser compiles the first scene.
  // A separate frame lets the first render reach the compositor.

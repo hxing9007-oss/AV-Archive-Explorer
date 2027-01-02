@@ -14,7 +14,7 @@ It supports catalog-code search, performer and studio profiles, categorized coll
 | Studio archives | Recognize studios and catalog-code prefixes, linking studios, performers and titles. |
 | Collections and archive management | Manage personal collections, title tags, metadata status, databases and local caches. |
 | Starfield (星穹) | Discover connections between performers and titles through 3D galaxies, star clusters, orbital paths and relationship lines. |
-| Chrono City (时城) | Explore studio archives in a 3D city with navigable districts, architecture and spatial displays. |
+| Chrono City (时城) | Explore studio archives in a 3D city with navigable districts, architecture and spatial displays. The S1 pilot building adds four interior floors (brand lobby, title hall, performer gallery, and series and timeline hall), with local archive filtering, interactive exhibits and floor navigation. |
 | Cinema mode | Browse archives through performer exhibition halls, title galleries and timelines; the repository also contains playback-related source code. |
 | Intelligent metadata enrichment | Identify catalog codes and query sources according to their supported fields, using identity verification, source routing, caching, error recovery and quality checks to help complete records. |
 | Local-first privacy | The application database is separate from the original R18 database. Personal collections, settings, portraits cached locally and original archive materials remain on the local device. |

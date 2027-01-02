@@ -3,7 +3,7 @@ setlocal
 chcp 65001 >nul
 pushd "%~dp0"
 if errorlevel 1 exit /b 1
-set "APP_EXE=dist\AV-app-8.59.35\映藏.exe"
+set "APP_EXE=dist\AV-app-8.59.36\映藏.exe"
 if not exist "%APP_EXE%" (
     echo [ERROR] Desktop application is missing: %APP_EXE%
     echo Rebuild with build_exe.bat.

@@ -63,7 +63,7 @@ export function atlas(city,camera,go){
   $('output').textContent=filtered.length+' / '+lots.length+' 家厂商 · '+city.unmatched+' 部暂未归属';
   $('section').replaceChildren(...filtered.map(l=>{
    const b=document.createElement('button'),t=l.tenant;
-   b.textContent=t.name;
+   b.textContent=t.name+(t.interior==='s1'?'　· 可进入':'');
    const small=document.createElement('small');
    small.textContent=(l.zone?'环区 '+l.zone:'汐光大道')+'　'+t.count+' 部　'+Object.keys(t.prefixes).slice(0,3).join(' · ');
    b.append(small);b.onmouseenter=b.onfocus=()=>{hover=l;schedule()};b.onclick=()=>fly(l);return b;
